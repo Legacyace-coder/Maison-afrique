@@ -31,7 +31,7 @@ app.innerHTML = `
     </nav>
 
     <a href="#contact" class="header-cta">
-      DISCOVER MORE <span>↗</span>
+      DISCOVER MORE <span>â†—</span>
     </a>
 
     <button class="menu-toggle" id="menu-toggle"
@@ -57,7 +57,7 @@ app.innerHTML = `
 
       <div class="hero-topline">
         <span>EXCEPTIONAL REAL ESTATE</span>
-        <span>AFRICA · WORLDWIDE</span>
+        <span>AFRICA Â· WORLDWIDE</span>
       </div>
 
       <div class="hero-content">
@@ -75,17 +75,17 @@ app.innerHTML = `
         </p>
 
         <a href="#residences" class="hero-button">
-          EXPLORE OUR WORLD <span>↗</span>
+          EXPLORE OUR WORLD <span>â†—</span>
         </a>
       </div>
 
       <div class="hero-bottom">
-        <span>01 — ARCHITECTURE THAT INSPIRES</span>
+        <span>01 â€” ARCHITECTURE THAT INSPIRES</span>
         <div class="scroll-indicator">
           <span>SCROLL TO DISCOVER</span>
           <span class="scroll-line"></span>
         </div>
-        <span class="hero-location">MAISON AFRIQUE ®</span>
+        <span class="hero-location">MAISON AFRIQUE Â®</span>
       </div>
     </section>
 
@@ -112,7 +112,7 @@ app.innerHTML = `
           </p>
 
           <a href="#contact" class="text-link">
-            DISCOVER OUR PHILOSOPHY <span>↗</span>
+            DISCOVER OUR PHILOSOPHY <span>â†—</span>
           </a>
         </div>
       </div>
@@ -141,7 +141,7 @@ app.innerHTML = `
             alt="Contemporary luxury residence with expansive architectural glazing"
             loading="lazy"
           />
-          <span class="image-label">SIGNATURE RESIDENCE · CONCEPT</span>
+          <span class="image-label">SIGNATURE RESIDENCE Â· CONCEPT</span>
         </div>
 
         <div class="residence-details">
@@ -153,7 +153,7 @@ app.innerHTML = `
               natural materials and timeless elegance.
             </p>
           </div>
-          <a href="#contact" class="round-link" aria-label="Enquire about this residence">↗</a>
+          <a href="#contact" class="round-link" aria-label="Enquire about this residence">â†—</a>
         </div>
       </div>
     </section>
@@ -175,20 +175,20 @@ app.innerHTML = `
         <p class="eyebrow">YOUR NEXT CHAPTER</p>
         <h2>Discover a world<br />of <em>possibilities.</em></h2>
         <a href="mailto:enquiries@maisonafrique.com" class="hero-button">
-          BEGIN A CONVERSATION <span>↗</span>
+          BEGIN A CONVERSATION <span>â†—</span>
         </a>
       </div>
       <footer>
         <a href="#" class="footer-brand">MAISON AFRIQUE</a>
-        <span>© 2026 MAISON AFRIQUE. CONCEPT PROJECT.</span>
-        <a href="#hero">BACK TO TOP ↑</a>
+        <span>Â© 2026 MAISON AFRIQUE. CONCEPT PROJECT.</span>
+        <a href="#hero">BACK TO TOP â†‘</a>
       </footer>
     </section>
   </main>
 `
 
 // --------------------------------------------------
-// THREE.JS — PROCEDURAL ARCHITECTURAL ENVIRONMENT
+// THREE.JS â€” PROCEDURAL ARCHITECTURAL ENVIRONMENT
 // --------------------------------------------------
 
 const canvas = document.querySelector<HTMLCanvasElement>(
@@ -290,8 +290,83 @@ function box(
 // Landscape foundation
 box(34, 0.5, 30, materials.green, 0, -0.4, 0)
 
-// Main residence
-box(11, 4.3, 6, materials.stone, 0, 2.1, 0)
+// --------------------------------------------------
+// GROUND FLOOR — OPEN ARCHITECTURAL SHELL
+// --------------------------------------------------
+
+// Interior floor
+box(10.4, 0.18, 5.7, materials.concrete, 0, 0, 0)
+
+// Side walls
+box(0.3, 4.1, 5.8, materials.stone, -5.15, 2.1, 0)
+box(0.3, 4.1, 5.8, materials.stone, 5.15, 2.1, 0)
+
+// Rear wall
+box(10.4, 4.1, 0.3, materials.stone, 0, 2.1, -2.85)
+
+// Front glazing — leaving the central entrance open
+box(3.4, 3.7, 0.12, materials.glass, -3.45, 1.95, 2.85)
+box(3.4, 3.7, 0.12, materials.glass, 3.45, 1.95, 2.85)
+
+// --------------------------------------------------
+// DOUBLE ENTRANCE DOORS
+// --------------------------------------------------
+
+const entranceDoors = {
+  left: new THREE.Group(),
+  right: new THREE.Group(),
+}
+
+entranceDoors.left.position.set(-1.45, 0, 2.92)
+entranceDoors.right.position.set(1.45, 0, 2.92)
+
+architecture.add(entranceDoors.left)
+architecture.add(entranceDoors.right)
+
+// Left door leaf
+box(
+  1.45, 3.2, 0.16,
+  materials.wood,
+  0.725, 1.6, 0,
+  entranceDoors.left,
+)
+
+box(
+  1.05, 2.35, 0.04,
+  materials.glass,
+  0.725, 1.65, 0.105,
+  entranceDoors.left,
+)
+
+// Right door leaf
+box(
+  1.45, 3.2, 0.16,
+  materials.wood,
+  -0.725, 1.6, 0,
+  entranceDoors.right,
+)
+
+box(
+  1.05, 2.35, 0.04,
+  materials.glass,
+  -0.725, 1.65, 0.105,
+  entranceDoors.right,
+)
+
+// Door handles
+box(
+  0.06, 0.3, 0.08,
+  materials.darkStone,
+  1.25, 1.6, 0.13,
+  entranceDoors.left,
+)
+
+box(
+  0.06, 0.3, 0.08,
+  materials.darkStone,
+  -1.25, 1.6, 0.13,
+  entranceDoors.right,
+)
 
 // Upper architectural volume
 box(7.5, 3, 5.2, materials.concrete, -1.2, 5.7, -0.4)
@@ -300,10 +375,7 @@ box(7.5, 3, 5.2, materials.concrete, -1.2, 5.7, -0.4)
 box(13, 0.35, 7.5, materials.darkStone, 0, 4.35, 0)
 box(9, 0.3, 6.4, materials.darkStone, -1.2, 7.3, -0.4)
 
-// Ground floor glazing
-box(5.8, 3.3, 0.12, materials.glass, 0, 1.8, 3.06)
-box(2.4, 3.3, 0.12, materials.glass, -4.1, 1.8, 3.06)
-box(2.4, 3.3, 0.12, materials.glass, 4.1, 1.8, 3.06)
+// Ground-floor glazing is defined in the architectural shell above.
 
 // Upper floor glazing
 box(5.5, 2.2, 0.12, materials.glass, -1.2, 5.5, 2.25)
@@ -375,66 +447,105 @@ const fillLight = new THREE.DirectionalLight('#d4e0df', 1)
 fillLight.position.set(8, 8, -8)
 scene.add(fillLight)
 
-// Camera animation
-const cameraStart = {
-  x: 10,
-  y: 8,
-  z: 19,
-}
+// --------------------------------------------------
+// CINEMATIC WALKTHROUGH — SCROLL CONTROLLED CAMERA
+// --------------------------------------------------
 
-gsap.fromTo(
-  camera.position,
-  { x: cameraStart.x, y: cameraStart.y, z: cameraStart.z },
-  {
-    x: 8,
-    y: 5.5,
-    z: 15,
-    duration: 3,
-    ease: 'power3.out',
-    delay: 0.4,
-  },
-)
+camera.position.set(8, 5.5, 15)
 
 const cameraTarget = new THREE.Vector3(0, 2.5, 0)
 
-gsap.to(cameraTarget, {
-  y: 2.8,
-  duration: 3,
-  ease: 'power2.inOut',
-})
-
-ScrollTrigger.create({
-  trigger: '#hero',
-  start: 'top top',
-  end: 'bottom top',
-  scrub: 1,
-  onUpdate: (self) => {
-    camera.position.x = 8 - self.progress * 4
-    camera.position.y = 5.5 + self.progress * 2
-    camera.position.z = 15 + self.progress * 3
+const walkthrough = gsap.timeline({
+  scrollTrigger: {
+    trigger: '#hero',
+    start: 'top top',
+    end: '+=260%',
+    pin: true,
+    scrub: 1,
+    anticipatePin: 1,
+    invalidateOnRefresh: true,
   },
 })
 
-// Subtle pointer movement
-let pointerX = 0
-let pointerY = 0
+// Stage 1 — Exterior arrival
+walkthrough.to(camera.position, {
+  x: 2.5,
+  y: 3.2,
+  z: 8.5,
+  duration: 0.34,
+  ease: 'none',
+}, 0)
 
-window.addEventListener('pointermove', (event) => {
-  pointerX = (event.clientX / window.innerWidth - 0.5) * 0.3
-  pointerY = (event.clientY / window.innerHeight - 0.5) * 0.2
-})
+walkthrough.to(cameraTarget, {
+  x: 0,
+  y: 2,
+  z: 0,
+  duration: 0.34,
+  ease: 'none',
+}, 0)
 
-// Render loop
+// Stage 2 — Approach the entrance
+walkthrough.to(camera.position, {
+  x: 0,
+  y: 1.7,
+  z: 3.6,
+  duration: 0.28,
+  ease: 'none',
+}, 0.34)
+
+walkthrough.to(cameraTarget, {
+  x: 0,
+  y: 1.7,
+  z: -2,
+  duration: 0.28,
+  ease: 'none',
+}, 0.34)
+
+// Stage 3 — Open the entrance doors
+walkthrough.to(entranceDoors.left.rotation, {
+  y: Math.PI / 2,
+  duration: 0.16,
+  ease: 'power2.inOut',
+}, 0.43)
+
+walkthrough.to(entranceDoors.right.rotation, {
+  y: -Math.PI / 2,
+  duration: 0.16,
+  ease: 'power2.inOut',
+}, 0.43)
+
+// Stage 4 — Cross the threshold into the residence
+walkthrough.to(camera.position, {
+  x: 0,
+  y: 1.65,
+  z: -1.6,
+  duration: 0.38,
+  ease: 'none',
+}, 0.62)
+
+walkthrough.to(cameraTarget, {
+  x: 0,
+  y: 1.65,
+  z: -6,
+  duration: 0.66,
+  ease: 'none',
+}, 0.34)
+
+// Fade the introductory typography as the journey begins
+walkthrough.to('.hero-content, .hero-topline, .hero-bottom', {
+  opacity: 0,
+  duration: 0.18,
+  stagger: 0,
+}, 0.12)
+
+// --------------------------------------------------
+// THREE.JS RENDER LOOP
+// --------------------------------------------------
+
 let animationFrame = 0
 
 function animate() {
   animationFrame = requestAnimationFrame(animate)
-
-  architecture.rotation.y +=
-    (pointerX * 0.035 - architecture.rotation.y) * 0.025
-
-  architecture.rotation.x +=
-    (-pointerY * 0.015 - architecture.rotation.x) * 0.025
 
   camera.lookAt(cameraTarget)
   renderer.render(scene, camera)
@@ -452,7 +563,7 @@ window.addEventListener('resize', () => {
 })
 
 // --------------------------------------------------
-// GSAP — WEBSITE ENTRANCE ANIMATIONS
+// GSAP â€” WEBSITE ENTRANCE ANIMATIONS
 // --------------------------------------------------
 
 const introTimeline = gsap.timeline({
