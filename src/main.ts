@@ -295,14 +295,14 @@ box(34, 0.5, 30, materials.green, 0, -0.4, 0)
 // --------------------------------------------------
 
 // Interior floor
-box(10.4, 0.18, 5.7, materials.concrete, 0, 0, 0)
+box(10.4, 0.18, 22, materials.concrete, 0, 0, -8.15)
 
 // Side walls
-box(0.3, 4.1, 5.8, materials.stone, -5.15, 2.1, 0)
-box(0.3, 4.1, 5.8, materials.stone, 5.15, 2.1, 0)
+box(0.3, 4.1, 22, materials.stone, -5.15, 2.1, -8.15)
+box(0.3, 4.1, 22, materials.stone, 5.15, 2.1, -8.15)
 
 // Rear wall
-box(10.4, 4.1, 0.3, materials.stone, 0, 2.1, -2.85)
+box(10.4, 4.1, 0.3, materials.stone, 0, 2.1, -19.1)
 
 // Front glazing — leaving the central entrance open
 box(3.4, 3.7, 0.12, materials.glass, -3.45, 1.95, 2.85)
@@ -368,6 +368,147 @@ box(
   entranceDoors.right,
 )
 
+// --------------------------------------------------
+// GRAND LIVING ROOM — INTERIOR ENVIRONMENT
+// --------------------------------------------------
+
+const interiorMaterials = {
+  rug: new THREE.MeshStandardMaterial({
+    color: '#b9a58b',
+    roughness: 1,
+  }),
+  upholstery: new THREE.MeshStandardMaterial({
+    color: '#d5c9b7',
+    roughness: 0.95,
+  }),
+  upholsteryDark: new THREE.MeshStandardMaterial({
+    color: '#877665',
+    roughness: 0.95,
+  }),
+  walnut: new THREE.MeshStandardMaterial({
+    color: '#493326',
+    roughness: 0.65,
+  }),
+  bronze: new THREE.MeshStandardMaterial({
+    color: '#92734e',
+    metalness: 0.7,
+    roughness: 0.35,
+  }),
+  ceramic: new THREE.MeshStandardMaterial({
+    color: '#8d8170',
+    roughness: 0.8,
+  }),
+}
+
+// Main living room rug
+box(7.6, 0.06, 5.8, interiorMaterials.rug, 0, 0.15, -6.7)
+
+// Sculptural low coffee table
+box(2.5, 0.14, 1.35, interiorMaterials.walnut, 0, 0.68, -6.25)
+box(0.16, 0.55, 0.16, interiorMaterials.bronze, -1.02, 0.36, -6.25)
+box(0.16, 0.55, 0.16, interiorMaterials.bronze, 1.02, 0.36, -6.25)
+box(0.16, 0.55, 0.16, interiorMaterials.bronze, -1.02, 0.36, -5.35)
+box(0.16, 0.55, 0.16, interiorMaterials.bronze, 1.02, 0.36, -5.35)
+
+// Main sofa — facing the entrance
+box(5.5, 0.55, 1.05, interiorMaterials.upholstery, 0, 0.52, -8.35)
+box(5.5, 1.05, 0.34, interiorMaterials.upholstery, 0, 1.18, -8.82)
+
+// Sofa arms
+box(0.38, 0.9, 1.05, interiorMaterials.upholsteryDark, -2.56, 0.85, -8.35)
+box(0.38, 0.9, 1.05, interiorMaterials.upholsteryDark, 2.56, 0.85, -8.35)
+
+// Sofa seat cushions
+box(1.65, 0.13, 0.88, interiorMaterials.upholstery, -1.85, 0.86, -8.2)
+box(1.65, 0.13, 0.88, interiorMaterials.upholstery, 0, 0.86, -8.2)
+box(1.65, 0.13, 0.88, interiorMaterials.upholstery, 1.85, 0.86, -8.2)
+
+// Decorative sofa cushions
+box(0.65, 0.65, 0.22, interiorMaterials.upholsteryDark, -2.05, 1.25, -8.45)
+box(0.65, 0.65, 0.22, interiorMaterials.rug, -0.85, 1.25, -8.45)
+box(0.65, 0.65, 0.22, interiorMaterials.upholsteryDark, 1.25, 1.25, -8.45)
+
+// Side tables
+box(0.85, 0.12, 0.85, interiorMaterials.walnut, -3.65, 0.62, -7.95)
+box(0.85, 0.12, 0.85, interiorMaterials.walnut, 3.65, 0.62, -7.95)
+
+// Side table supports
+box(0.12, 0.58, 0.12, interiorMaterials.bronze, -3.65, 0.32, -7.95)
+box(0.12, 0.58, 0.12, interiorMaterials.bronze, 3.65, 0.32, -7.95)
+
+// Accent lounge chairs
+box(1.35, 0.5, 1.2, interiorMaterials.upholsteryDark, -3.45, 0.48, -5.15)
+box(1.35, 0.85, 0.25, interiorMaterials.upholsteryDark, -3.45, 1.05, -5.68)
+
+box(1.35, 0.5, 1.2, interiorMaterials.upholsteryDark, 3.45, 0.48, -5.15)
+box(1.35, 0.85, 0.25, interiorMaterials.upholsteryDark, 3.45, 1.05, -5.68)
+
+// Warm interior lighting
+const livingRoomLight = new THREE.PointLight('#ffdbad', 2.2, 13)
+livingRoomLight.position.set(0, 3.3, -6.2)
+architecture.add(livingRoomLight)
+
+const livingRoomFill = new THREE.PointLight('#f1dfc5', 1.2, 10)
+livingRoomFill.position.set(-3.2, 2.8, -8)
+architecture.add(livingRoomFill)
+
+const livingRoomAccent = new THREE.PointLight('#e8c99e', 1.1, 10)
+livingRoomAccent.position.set(3.2, 2.8, -8)
+architecture.add(livingRoomAccent)
+// --------------------------------------------------
+// DINING AREA AND KITCHEN - TEMPORARY LAYOUT
+// --------------------------------------------------
+
+const diningMaterials = {
+  table: new THREE.MeshStandardMaterial({ color: '#493326', roughness: 0.55 }),
+  chair: new THREE.MeshStandardMaterial({ color: '#c8b9a4', roughness: 0.9 }),
+  cabinet: new THREE.MeshStandardMaterial({ color: '#59402f', roughness: 0.7 }),
+  marble: new THREE.MeshStandardMaterial({ color: '#ded8cc', roughness: 0.28 }),
+  metal: new THREE.MeshStandardMaterial({ color: '#92734e', metalness: 0.65, roughness: 0.35 }),
+}
+
+// DINING AREA
+// Large dining table
+box(3.4, 0.16, 1.45, diningMaterials.table, 0, 0.88, -12.1)
+
+// Dining table supports
+box(0.16, 0.82, 0.16, diningMaterials.metal, -1.35, 0.43, -12.1)
+box(0.16, 0.82, 0.16, diningMaterials.metal, 1.35, 0.43, -12.1)
+
+// Dining chairs - six seats
+for (const x of [-1.15, 0, 1.15]) {
+  box(0.78, 0.16, 0.72, diningMaterials.chair, x, 0.48, -13.25)
+  box(0.78, 0.85, 0.14, diningMaterials.chair, x, 0.92, -13.55)
+
+  box(0.78, 0.16, 0.72, diningMaterials.chair, x, 0.48, -10.95)
+  box(0.78, 0.85, 0.14, diningMaterials.chair, x, 0.92, -10.65)
+}
+
+// DINING LIGHT
+const diningLight = new THREE.PointLight('#ffdbad', 1.8, 9)
+diningLight.position.set(0, 3.1, -12.1)
+architecture.add(diningLight)
+
+// KITCHEN
+// Rear cabinetry
+box(7.4, 0.9, 0.65, diningMaterials.cabinet, 0, 0.55, -18.15)
+
+// Upper cabinets
+box(6.8, 1.15, 0.42, diningMaterials.cabinet, 0, 2.55, -18.3)
+
+// Marble backsplash
+box(7.2, 0.85, 0.08, diningMaterials.marble, 0, 1.65, -18.48)
+
+// Kitchen island
+box(3.4, 0.92, 1.15, diningMaterials.cabinet, 0, 0.55, -16.1)
+
+// Island marble countertop
+box(3.65, 0.12, 1.35, diningMaterials.marble, 0, 1.08, -16.1)
+
+// Kitchen pendant lighting
+const kitchenLight = new THREE.PointLight('#ffe1bd', 2, 9)
+kitchenLight.position.set(0, 3.2, -16.8)
+architecture.add(kitchenLight)
 // Upper architectural volume
 box(7.5, 3, 5.2, materials.concrete, -1.2, 5.7, -0.4)
 
@@ -530,6 +671,23 @@ walkthrough.to(cameraTarget, {
   duration: 0.66,
   ease: 'none',
 }, 0.34)
+
+// Stage 5 — Enter the grand living room
+walkthrough.to(camera.position, {
+  x: 0,
+  y: 1.65,
+  z: -4.2,
+  duration: 0.4,
+  ease: 'none',
+}, 1)
+
+walkthrough.to(cameraTarget, {
+  x: 0,
+  y: 1.65,
+  z: -8,
+  duration: 0.4,
+  ease: 'none',
+}, 1)
 
 // Fade the introductory typography as the journey begins
 walkthrough.to('.hero-content, .hero-topline, .hero-bottom', {
