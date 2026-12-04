@@ -26,14 +26,14 @@ app.innerHTML = `
     </a>
 
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#residences">Residences</a>
-      <a href="#philosophy">Our philosophy</a>
-      <a href="#developments">Developments</a>
-      <a href="#contact">Contact</a>
+      <a href="/residences">Residences</a>
+      <a href="/about">Our philosophy</a>
+      <a href="/developments">Developments</a>
+      <a href="/private-viewing">Private viewing</a>
     </nav>
 
-    <a href="#contact" class="header-cta">
-      DISCOVER MORE <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+    <a href="/private-viewing" class="header-cta">
+      PRIVATE VIEWING <i data-lucide="arrow-up-right" aria-hidden="true"></i>
     </a>
 
     <button class="menu-toggle" id="menu-toggle"
@@ -43,10 +43,10 @@ app.innerHTML = `
   </header>
 
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-    <a href="#residences">Residences</a>
-    <a href="#philosophy">Our philosophy</a>
-    <a href="#developments">Developments</a>
-    <a href="#contact">Contact</a>
+    <a href="/residences">Residences</a>
+    <a href="/about">Our philosophy</a>
+    <a href="/developments">Developments</a>
+    <a href="/private-viewing">Private viewing</a>
   </nav>
 
   <main>
@@ -152,7 +152,7 @@ app.innerHTML = `
             of contemporary luxury.
           </p>
 
-          <a href="#contact" class="text-link">
+          <a href="/about" class="text-link">
             DISCOVER OUR PHILOSOPHY <i data-lucide="arrow-up-right" aria-hidden="true"></i>
           </a>
         </div>
@@ -194,9 +194,12 @@ app.innerHTML = `
               natural materials and timeless elegance.
             </p>
           </div>
-          <a href="#contact" class="round-link" aria-label="Enquire about this residence"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          <a href="/residences/the-residence-at-horizon" class="round-link" aria-label="View The Residence at Horizon"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
         </div>
       </div>
+      <a href="/residences" class="text-link collection-link">
+        VIEW THE FULL COLLECTION <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+      </a>
     </section>
 
     <section class="statement section-light" id="developments">
@@ -209,14 +212,17 @@ app.innerHTML = `
         Where African inspiration meets international
         architectural expression.
       </p>
+      <a href="/developments" class="text-link statement-link">
+        EXPLORE OUR DEVELOPMENTS <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+      </a>
     </section>
 
     <section class="contact-section" id="contact">
       <div class="contact-inner">
         <p class="eyebrow">YOUR NEXT CHAPTER</p>
         <h2>Discover a world<br />of <em>possibilities.</em></h2>
-        <a href="mailto:enquiries@maisonafrique.com" class="hero-button">
-          BEGIN A CONVERSATION <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+        <a href="/private-viewing" class="hero-button">
+          REQUEST A PRIVATE VIEWING <i data-lucide="arrow-up-right" aria-hidden="true"></i>
         </a>
       </div>
       <footer>
