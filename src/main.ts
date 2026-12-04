@@ -14,6 +14,7 @@ const app = document.querySelector<HTMLDivElement>('#app')
 if (!app) throw new Error('Application root not found')
 
 app.innerHTML = `
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="loader" id="loader">
     <div class="loader-brand">MAISON <span>AFRIQUE</span></div>
     <div class="loader-line"><span></span></div>
@@ -50,10 +51,10 @@ app.innerHTML = `
     <a href="/private-viewing">Private viewing</a>
   </nav>
 
-  <main>
+  <main id="main">
     <section class="hero" id="hero">
       <div class="hero-scene">
-        <canvas id="architecture-canvas"></canvas>
+        <canvas id="architecture-canvas" aria-hidden="true"></canvas>
       </div>
 
       <div class="hero-overlay"></div>

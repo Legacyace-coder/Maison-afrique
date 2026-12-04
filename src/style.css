@@ -1336,3 +1336,20 @@ button:focus-visible {
     transition: none;
   }
 }
+
+.skip-link {
+  position: fixed;
+  top: -60px;
+  left: 16px;
+  z-index: 1000;
+  padding: 12px 18px;
+  background: var(--gold);
+  color: var(--dark);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.skip-link:focus {
+  top: 16px;
+}

@@ -23,6 +23,7 @@ export function renderShell(active: string, content: string) {
     .join('')
 
   app.innerHTML = `
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header page-header" id="header">
       <a href="/" class="brand" aria-label="Maison Afrique home">
         <span class="brand-main">MAISON</span>
