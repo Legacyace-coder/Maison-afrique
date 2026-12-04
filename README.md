@@ -21,8 +21,21 @@ npm run preview  # serve the production build
 - `src/style.css` – styling
 - `vercel.json` – Vercel build settings
 
+## Cinematic sequences (Seedance → FFmpeg → WebP)
+
+1. Generate a clip in Seedance and save it locally (e.g. `living-room.mp4`).
+2. Extract optimised WebP frames (requires FFmpeg on your PATH):
+
+   ```bash
+   node scripts/extract-frames.mjs living-room.mp4 living-room --fps 24 --width 1920 --quality 80 --title "The Living Room"
+   ```
+
+   Frames are written to `public/sequences/living-room/` and registered in `public/sequences/index.json`.
+3. The site loads that index at runtime and adds a pinned, scroll-scrubbed canvas section after the hero for each sequence. With no sequences present the page is unchanged. Reduced-motion users see the first frame only.
+
+Tip: 3–5 second clips at 24 fps keep each sequence to a few MB.
+
 ## Roadmap
 
-- Cinematic sequences produced with Seedance, extracted with FFmpeg and delivered as optimised WebP frames
+- Produce the Seedance clips
 - Bedrooms, upper floor and terrace
-- Code-splitting to reduce the initial bundle

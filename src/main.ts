@@ -872,6 +872,12 @@ mobileNav?.querySelectorAll('a').forEach((link) => {
   })
 })
 
+// Cinematic frame sequences load lazily, only when present
+const heroSection = document.querySelector<HTMLElement>('#hero')
+if (heroSection) {
+  import('./sequence').then(({ initSequences }) => initSequences(heroSection))
+}
+
 // Cleanup support for page unload
 window.addEventListener('pagehide', () => {
   cancelAnimationFrame(animationFrame)
