@@ -3,6 +3,7 @@ import './style.css'
 import * as THREE from 'three'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { buildPrivateWing } from './wing'
 import { createIcons, ArrowUp, ArrowUpRight } from 'lucide'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -92,6 +93,30 @@ app.innerHTML = `
         <div class="room-caption" data-room="kitchen">
           <span>04 / KITCHEN</span>
           <p>Marble, brass and an island made for gathering.</p>
+        </div>
+        <div class="room-caption" data-room="corridor">
+          <span>05 / PRIVATE WING</span>
+          <p>A quiet gallery corridor leads to the family's private quarters.</p>
+        </div>
+        <div class="room-caption" data-room="bedroom">
+          <span>06 / MASTER BEDROOM</span>
+          <p>Timber, linen and a wall of glass opening to the terrace.</p>
+        </div>
+        <div class="room-caption" data-room="wardrobe">
+          <span>07 / WALK-IN WARDROBE</span>
+          <p>A dressing room tailored to every season.</p>
+        </div>
+        <div class="room-caption" data-room="ensuite">
+          <span>08 / ENSUITE</span>
+          <p>Marble, brass and a freestanding bath.</p>
+        </div>
+        <div class="room-caption" data-room="terrace">
+          <span>09 / TERRACE</span>
+          <p>Step outside beneath a deep, shaded canopy.</p>
+        </div>
+        <div class="room-caption" data-room="garden">
+          <span>10 / POOL &amp; GARDEN</span>
+          <p>A pool, a pavilion and fire-lit evenings under the stars.</p>
         </div>
       </div>
 
@@ -305,7 +330,7 @@ function box(
   return mesh
 }
 
-// Landscape foundation
+// Landscape foundation (rear garden is built with the private wing)
 box(34, 0.5, 30, materials.green, 0, -0.4, 0)
 
 // --------------------------------------------------
@@ -320,7 +345,10 @@ box(0.3, 4.1, 22, materials.stone, -5.15, 2.1, -8.15)
 box(0.3, 4.1, 22, materials.stone, 5.15, 2.1, -8.15)
 
 // Rear wall
-box(10.4, 4.1, 0.3, materials.stone, 0, 2.1, -19.1)
+// Rear wall — open at the centre for the private-wing corridor
+box(4, 4.1, 0.3, materials.stone, -3.2, 2.1, -19.1)
+box(4, 4.1, 0.3, materials.stone, 3.2, 2.1, -19.1)
+box(2.4, 1, 0.3, materials.stone, 0, 3.6, -19.1)
 
 // Front glazing — leaving the central entrance open
 box(3.4, 3.7, 0.12, materials.glass, -3.45, 1.95, 2.85)
@@ -509,13 +537,19 @@ architecture.add(diningLight)
 
 // KITCHEN
 // Rear cabinetry
-box(7.4, 0.9, 0.65, diningMaterials.cabinet, 0, 0.55, -18.15)
+for (const x of [-2.45, 2.45]) {
+  box(2.5, 0.9, 0.65, diningMaterials.cabinet, x, 0.55, -18.15)
+}
 
 // Upper cabinets
-box(6.8, 1.15, 0.42, diningMaterials.cabinet, 0, 2.55, -18.3)
+for (const x of [-2.3, 2.3]) {
+  box(2.2, 1.15, 0.42, diningMaterials.cabinet, x, 2.55, -18.3)
+}
 
 // Marble backsplash
-box(7.2, 0.85, 0.08, diningMaterials.marble, 0, 1.65, -18.48)
+for (const x of [-2.4, 2.4]) {
+  box(2.4, 0.85, 0.08, diningMaterials.marble, x, 1.65, -18.48)
+}
 
 // Kitchen island
 box(3.4, 0.92, 1.15, diningMaterials.cabinet, 0, 0.55, -16.1)
@@ -593,6 +627,9 @@ for (const [x, z] of [
   architecture.add(trunk)
 }
 
+// Private bedroom wing, terrace, pool and garden
+buildPrivateWing(architecture, materials)
+
 // Lighting
 scene.add(new THREE.AmbientLight('#e5d9c5', 1.3))
 
@@ -618,7 +655,7 @@ const walkthrough = gsap.timeline({
   scrollTrigger: {
     trigger: '#hero',
     start: 'top top',
-    end: '+=480%',
+    end: '+=1100%',
     pin: true,
     scrub: 1,
     anticipatePin: 1,
@@ -709,9 +746,9 @@ walkthrough.to(cameraTarget, {
 
 // Stage 6 — Glide into the dining room
 walkthrough.to(camera.position, {
-  x: 0,
+  x: 3.6,
   y: 1.65,
-  z: -8.6,
+  z: -8.8,
   duration: 0.4,
   ease: 'none',
 }, 1.4)
@@ -741,11 +778,51 @@ walkthrough.to(cameraTarget, {
   ease: 'none',
 }, 1.8)
 
+// Stages 8–18 — Kitchen, private wing, terrace and pool reveal.
+// Each step keeps clear of walls and furniture; the path is checked in dev via window.__maison.
+const journey: { at: number; duration: number; pos: [number, number, number]; look: [number, number, number] }[] = [
+  // Round the kitchen island to the corridor opening
+  { at: 2.3, duration: 0.4, pos: [2.7, 1.65, -17.3], look: [0.4, 1.5, -19.5] },
+  { at: 2.7, duration: 0.3, pos: [0, 1.65, -17.3], look: [0, 1.5, -24] },
+  // Private corridor
+  { at: 3.0, duration: 0.6, pos: [0, 1.65, -24.6], look: [0, 1.5, -28] },
+  // Master bedroom — the bed, then the wardrobe door
+  { at: 3.6, duration: 0.4, pos: [-0.5, 1.65, -26.4], look: [4.5, 1.1, -29.5] },
+  { at: 4.0, duration: 0.4, pos: [-4.8, 1.65, -27.2], look: [-9, 1.5, -27.2] },
+  // Walk-in wardrobe
+  { at: 4.4, duration: 0.3, pos: [-8, 1.65, -27.4], look: [-8.75, 1.5, -30.5] },
+  // Ensuite
+  { at: 4.7, duration: 0.4, pos: [-8.75, 1.65, -31.2], look: [-8.5, 1.3, -34] },
+  { at: 5.1, duration: 0.4, pos: [-5.2, 1.65, -32.5], look: [0, 1.6, -37] },
+  // Back through the bedroom and out to the terrace
+  { at: 5.5, duration: 0.5, pos: [0, 1.65, -33], look: [0, 1.6, -41] },
+  { at: 6.0, duration: 0.5, pos: [0, 1.65, -38.5], look: [0, 1.2, -46] },
+  // Pool and garden reveal
+  { at: 6.5, duration: 0.7, pos: [0, 2.6, -40.3], look: [0, 1.5, -58] },
+]
+
+for (const step of journey) {
+  walkthrough.to(camera.position, {
+    x: step.pos[0], y: step.pos[1], z: step.pos[2],
+    duration: step.duration, ease: 'none',
+  }, step.at)
+  walkthrough.to(cameraTarget, {
+    x: step.look[0], y: step.look[1], z: step.look[2],
+    duration: step.duration, ease: 'none',
+  }, step.at)
+}
+
 // Room captions fade in and out along the journey
-const roomWindows: Record<string, [number, number]> = {
+const roomWindows: Record<string, [number, number | null]> = {
   living: [1.02, 1.38],
   dining: [1.46, 1.78],
   kitchen: [1.9, 2.3],
+  corridor: [3.0, 3.5],
+  bedroom: [3.65, 4.3],
+  wardrobe: [4.45, 4.65],
+  ensuite: [4.95, 5.4],
+  terrace: [5.95, 6.4],
+  garden: [6.6, null],
 }
 
 for (const [room, [start, end]] of Object.entries(roomWindows)) {
@@ -753,9 +830,11 @@ for (const [room, [start, end]] of Object.entries(roomWindows)) {
   walkthrough.fromTo(selector, { opacity: 0, y: 16 }, {
     opacity: 1, y: 0, duration: 0.08, ease: 'none',
   }, start)
-  walkthrough.to(selector, {
-    opacity: 0, y: -10, duration: 0.08, ease: 'none',
-  }, end)
+  if (end !== null) {
+    walkthrough.to(selector, {
+      opacity: 0, y: -10, duration: 0.08, ease: 'none',
+    }, end)
+  }
 }
 
 // Fade the introductory typography as the journey begins
@@ -768,6 +847,10 @@ walkthrough.to('.hero-content, .hero-topline, .hero-bottom', {
 // --------------------------------------------------
 // THREE.JS RENDER LOOP
 // --------------------------------------------------
+
+if (import.meta.env.DEV) {
+  Object.assign(window, { __maison: { camera, cameraTarget, walkthrough, architecture, materials } })
+}
 
 let animationFrame = 0
 

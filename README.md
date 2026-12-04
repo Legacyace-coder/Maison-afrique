@@ -38,4 +38,4 @@ Tip: 3–5 second clips at 24 fps keep each sequence to a few MB.
 ## Roadmap
 
 - Produce the Seedance clips
-- Bedrooms, upper floor and terrace
+- Upper floor and further bedrooms
