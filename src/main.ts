@@ -1,4 +1,5 @@
 
+import { createLightCuller, pixelRatio, settings } from './quality'
 import './style.css'
 import * as THREE from 'three'
 import gsap from 'gsap'
@@ -178,7 +179,8 @@ app.innerHTML = `
       <div class="residence-feature">
         <div class="residence-image">
           <img
-            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800&q=85"
+            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400&q=75"
+            decoding="async"
             alt="Contemporary luxury residence with expansive architectural glazing"
             loading="lazy"
           />
@@ -255,17 +257,26 @@ const camera = new THREE.PerspectiveCamera(
   100
 )
 
+// Keep at least ~40 degrees of horizontal view on portrait screens
+const fitFov = () => {
+  const aspect = window.innerWidth / window.innerHeight
+  const horizontal = (2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(36) / 2) * aspect) * 180) / Math.PI
+  camera.fov = horizontal >= 40 ? 36 : Math.min(80, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(20)) / aspect)))
+  camera.updateProjectionMatrix()
+}
+fitFov()
+
 camera.position.set(10, 8, 19)
 camera.lookAt(0, 2, 0)
 
 const renderer = new THREE.WebGLRenderer({
   canvas,
-  antialias: true,
+  antialias: settings.antialias,
   alpha: false,
   powerPreference: 'high-performance',
 })
 
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75))
+renderer.setPixelRatio(pixelRatio())
 renderer.setSize(window.innerWidth, window.innerHeight)
 renderer.shadowMap.enabled = true
 renderer.shadowMap.type = THREE.PCFSoftShadowMap
@@ -642,7 +653,7 @@ scene.add(new THREE.AmbientLight('#e5d9c5', 1.3))
 const sunlight = new THREE.DirectionalLight('#ffe1b5', 3)
 sunlight.position.set(-8, 15, 10)
 sunlight.castShadow = true
-sunlight.shadow.mapSize.set(1024, 1024)
+sunlight.shadow.mapSize.set(settings.shadowMapSize, settings.shadowMapSize)
 scene.add(sunlight)
 
 const fillLight = new THREE.DirectionalLight('#d4e0df', 1)
@@ -661,7 +672,7 @@ const walkthrough = gsap.timeline({
   scrollTrigger: {
     trigger: '#hero',
     start: 'top top',
-    end: '+=1100%',
+    end: settings.scrollLength,
     pin: true,
     scrub: 1,
     anticipatePin: 1,
@@ -858,23 +869,31 @@ if (import.meta.env.DEV) {
   Object.assign(window, { __maison: { camera, cameraTarget, walkthrough, architecture, materials } })
 }
 
+const cullLights = createLightCuller(scene)
 let animationFrame = 0
 
 function animate() {
   animationFrame = requestAnimationFrame(animate)
 
+  cullLights(camera)
   camera.lookAt(cameraTarget)
   renderer.render(scene, camera)
 }
 
 animate()
 
+// Stop rendering while the tab is hidden
+document.addEventListener('visibilitychange', () => {
+  cancelAnimationFrame(animationFrame)
+  if (!document.hidden) animate()
+})
+
 // Responsive renderer
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight
-  camera.updateProjectionMatrix()
+  fitFov()
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75))
+  renderer.setPixelRatio(pixelRatio())
   renderer.setSize(window.innerWidth, window.innerHeight)
 })
 
