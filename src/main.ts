@@ -3,6 +3,7 @@ import './style.css'
 import * as THREE from 'three'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { createIcons, ArrowUp, ArrowUpRight } from 'lucide'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -31,7 +32,7 @@ app.innerHTML = `
     </nav>
 
     <a href="#contact" class="header-cta">
-      DISCOVER MORE <span>â†—</span>
+      DISCOVER MORE <i data-lucide="arrow-up-right" aria-hidden="true"></i>
     </a>
 
     <button class="menu-toggle" id="menu-toggle"
@@ -57,7 +58,7 @@ app.innerHTML = `
 
       <div class="hero-topline">
         <span>EXCEPTIONAL REAL ESTATE</span>
-        <span>AFRICA Â· WORLDWIDE</span>
+        <span>AFRICA · WORLDWIDE</span>
       </div>
 
       <div class="hero-content">
@@ -75,17 +76,32 @@ app.innerHTML = `
         </p>
 
         <a href="#residences" class="hero-button">
-          EXPLORE OUR WORLD <span>â†—</span>
+          EXPLORE OUR WORLD <i data-lucide="arrow-up-right" aria-hidden="true"></i>
         </a>
       </div>
 
+      <div class="room-captions" aria-live="polite">
+        <div class="room-caption" data-room="living">
+          <span>02 / LIVING ROOM</span>
+          <p>Double-height volumes, warm stone and light that follows the day.</p>
+        </div>
+        <div class="room-caption" data-room="dining">
+          <span>03 / DINING</span>
+          <p>A table for twelve beneath a ceiling of amber light.</p>
+        </div>
+        <div class="room-caption" data-room="kitchen">
+          <span>04 / KITCHEN</span>
+          <p>Marble, brass and an island made for gathering.</p>
+        </div>
+      </div>
+
       <div class="hero-bottom">
-        <span>01 â€” ARCHITECTURE THAT INSPIRES</span>
+        <span>01 — ARCHITECTURE THAT INSPIRES</span>
         <div class="scroll-indicator">
           <span>SCROLL TO DISCOVER</span>
           <span class="scroll-line"></span>
         </div>
-        <span class="hero-location">MAISON AFRIQUE Â®</span>
+        <span class="hero-location">MAISON AFRIQUE ®</span>
       </div>
     </section>
 
@@ -112,7 +128,7 @@ app.innerHTML = `
           </p>
 
           <a href="#contact" class="text-link">
-            DISCOVER OUR PHILOSOPHY <span>â†—</span>
+            DISCOVER OUR PHILOSOPHY <i data-lucide="arrow-up-right" aria-hidden="true"></i>
           </a>
         </div>
       </div>
@@ -141,7 +157,7 @@ app.innerHTML = `
             alt="Contemporary luxury residence with expansive architectural glazing"
             loading="lazy"
           />
-          <span class="image-label">SIGNATURE RESIDENCE Â· CONCEPT</span>
+          <span class="image-label">SIGNATURE RESIDENCE · CONCEPT</span>
         </div>
 
         <div class="residence-details">
@@ -153,7 +169,7 @@ app.innerHTML = `
               natural materials and timeless elegance.
             </p>
           </div>
-          <a href="#contact" class="round-link" aria-label="Enquire about this residence">â†—</a>
+          <a href="#contact" class="round-link" aria-label="Enquire about this residence"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
@@ -175,21 +191,23 @@ app.innerHTML = `
         <p class="eyebrow">YOUR NEXT CHAPTER</p>
         <h2>Discover a world<br />of <em>possibilities.</em></h2>
         <a href="mailto:enquiries@maisonafrique.com" class="hero-button">
-          BEGIN A CONVERSATION <span>â†—</span>
+          BEGIN A CONVERSATION <i data-lucide="arrow-up-right" aria-hidden="true"></i>
         </a>
       </div>
       <footer>
         <a href="#" class="footer-brand">MAISON AFRIQUE</a>
-        <span>Â© 2026 MAISON AFRIQUE. CONCEPT PROJECT.</span>
-        <a href="#hero">BACK TO TOP â†‘</a>
+        <span>© 2026 MAISON AFRIQUE. CONCEPT PROJECT.</span>
+        <a href="#hero">BACK TO TOP <i data-lucide="arrow-up" aria-hidden="true"></i></a>
       </footer>
     </section>
   </main>
 `
 
 // --------------------------------------------------
-// THREE.JS â€” PROCEDURAL ARCHITECTURAL ENVIRONMENT
+// THREE.JS — PROCEDURAL ARCHITECTURAL ENVIRONMENT
 // --------------------------------------------------
+
+createIcons({ icons: { ArrowUp, ArrowUpRight } })
 
 const canvas = document.querySelector<HTMLCanvasElement>(
   '#architecture-canvas'
@@ -600,7 +618,7 @@ const walkthrough = gsap.timeline({
   scrollTrigger: {
     trigger: '#hero',
     start: 'top top',
-    end: '+=260%',
+    end: '+=480%',
     pin: true,
     scrub: 1,
     anticipatePin: 1,
@@ -689,6 +707,57 @@ walkthrough.to(cameraTarget, {
   ease: 'none',
 }, 1)
 
+// Stage 6 — Glide into the dining room
+walkthrough.to(camera.position, {
+  x: 0,
+  y: 1.65,
+  z: -8.6,
+  duration: 0.4,
+  ease: 'none',
+}, 1.4)
+
+walkthrough.to(cameraTarget, {
+  x: 0,
+  y: 1.3,
+  z: -13,
+  duration: 0.4,
+  ease: 'none',
+}, 1.4)
+
+// Stage 7 — Pass beside the table towards the kitchen island
+walkthrough.to(camera.position, {
+  x: 2.7,
+  y: 1.65,
+  z: -11.8,
+  duration: 0.5,
+  ease: 'none',
+}, 1.8)
+
+walkthrough.to(cameraTarget, {
+  x: -0.4,
+  y: 1.3,
+  z: -17.6,
+  duration: 0.5,
+  ease: 'none',
+}, 1.8)
+
+// Room captions fade in and out along the journey
+const roomWindows: Record<string, [number, number]> = {
+  living: [1.02, 1.38],
+  dining: [1.46, 1.78],
+  kitchen: [1.9, 2.3],
+}
+
+for (const [room, [start, end]] of Object.entries(roomWindows)) {
+  const selector = `.room-caption[data-room="${room}"]`
+  walkthrough.fromTo(selector, { opacity: 0, y: 16 }, {
+    opacity: 1, y: 0, duration: 0.08, ease: 'none',
+  }, start)
+  walkthrough.to(selector, {
+    opacity: 0, y: -10, duration: 0.08, ease: 'none',
+  }, end)
+}
+
 // Fade the introductory typography as the journey begins
 walkthrough.to('.hero-content, .hero-topline, .hero-bottom', {
   opacity: 0,
@@ -721,7 +790,7 @@ window.addEventListener('resize', () => {
 })
 
 // --------------------------------------------------
-// GSAP â€” WEBSITE ENTRANCE ANIMATIONS
+// GSAP — WEBSITE ENTRANCE ANIMATIONS
 // --------------------------------------------------
 
 const introTimeline = gsap.timeline({

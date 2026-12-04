@@ -109,7 +109,16 @@ button {
   letter-spacing: 1.5px;
 }
 
-.header-cta span {
+.header-cta i,
+.hero-button i,
+.round-link i {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: middle;
+}
+
+.header-cta i {
   margin-left: 10px;
 }
 
@@ -234,8 +243,56 @@ button {
   background: var(--gold);
 }
 
-.hero-button span {
-  font-size: 16px;
+.hero-button i {
+  width: 16px;
+  height: 16px;
+}
+
+.room-captions {
+  position: absolute;
+  bottom: 110px;
+  left: 6%;
+  z-index: 4;
+  max-width: 340px;
+  pointer-events: none;
+}
+
+.room-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 340px;
+  opacity: 0;
+  color: #f4ecdd;
+}
+
+.room-caption span {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.room-caption p {
+  margin-top: 12px;
+  font-family: 'Italiana', serif;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+@media (max-width: 760px) {
+  .room-captions {
+    bottom: 95px;
+    left: 24px;
+    right: 24px;
+  }
+
+  .room-caption {
+    width: auto;
+  }
+
+  .room-caption p {
+    font-size: 22px;
+  }
 }
 
 .hero-bottom {
