@@ -8,7 +8,19 @@ const preselected = new URLSearchParams(location.search).get('residence') ?? ''
 renderShell('private-viewing', `
   ${pageHero('PRIVATE VIEWING', 'Request a <em>private viewing.</em>', 'Tell us a little about your interest and a member of the Maison Afrique team will respond personally, usually within one working day.', 'private-viewing')}
 
+  <section class="viewing-introduction">
+    <div>
+      <p class="eyebrow">A MORE PERSONAL INTRODUCTION</p>
+      <h2>Time, space and<br /><em>your own perspective.</em></h2>
+    </div>
+    <p>Every introduction begins with a conversation. Choose the residence that has caught your attention, tell us how you would prefer to experience it, and we will take care of the arrangements with discretion.</p>
+  </section>
+
   <section class="page-section form-section">
+    <div class="form-heading">
+      <span class="eyebrow">YOUR ENQUIRY</span>
+      <span>CONFIDENTIAL · NO OBLIGATION</span>
+    </div>
     <form id="enquiry" class="enquiry-form" novalidate>
       <div class="field">
         <label for="name">Full name</label>
