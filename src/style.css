@@ -2,7 +2,8 @@
 @import "tailwindcss";
 
 :root {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
+  font-family: "Manrope", sans-serif;
   color: #f0ece4;
   background: #171715;
   font-synthesis: none;
@@ -16,8 +17,8 @@
   --gold: #b69a68;
   --stone: #b9aa93;
   --muted: #a49e93;
-  --serif: "Italiana", Georgia, serif;
-  --sans: "DM Sans", sans-serif;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Manrope", sans-serif;
 }
 
 * {
@@ -274,7 +275,7 @@ button {
 
 .room-caption p {
   margin-top: 12px;
-  font-family: 'Italiana', serif;
+  font-family: 'Cormorant Garamond', serif;
   font-size: 28px;
   line-height: 1.2;
 }
