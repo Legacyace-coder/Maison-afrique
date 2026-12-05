@@ -87,7 +87,7 @@ if (!residence) {
   `)
 
   const path = `/residences/${residence.slug}`
-  mountJourney('residence')
+  mountJourney('residence', residence.slug)
 
   setMeta(residence.name, `${residence.name} — ${residence.tagline} ${residence.location}.`, path)
 
