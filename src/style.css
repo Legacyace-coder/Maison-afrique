@@ -1392,7 +1392,7 @@ button:focus-visible {
 }
 
 .journey-scene {
-  z-index: -2;
+  z-index: 0;
 }
 
 .journey-scene canvas {
@@ -1402,7 +1402,7 @@ button:focus-visible {
 }
 
 .journey-overlay {
-  z-index: -1;
+  z-index: 1;
   background:
     linear-gradient(90deg, rgb(18 18 16 / 76%), rgb(18 18 16 / 20%) 78%),
     linear-gradient(0deg, rgb(18 18 16 / 86%), transparent 72%);
@@ -1411,7 +1411,7 @@ button:focus-visible {
 
 .page-hero-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: min(760px, 100%);
   padding-top: 150px;
 }
