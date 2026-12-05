@@ -143,7 +143,6 @@ export function mountJourney(kind: JourneyKind) {
   fill.position.set(12, 8, -16)
   scene.add(fill)
 
-  const target = new THREE.Vector3(0, 1.5, -8)
   const start = { x: 13, y: 9, z: 24, tx: 0, ty: 1.5, tz: -8 }
   const finish = kind === 'private-viewing'
     ? { x: 0, y: 2.1, z: -20, tx: 0, ty: 2.1, tz: -31 }
@@ -154,11 +153,10 @@ export function mountJourney(kind: JourneyKind) {
   camera.position.set(start.x, start.y, start.z)
   const look = new THREE.Vector3(start.tx, start.ty, start.tz)
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  let frame = 0
   let active = true
   const render = () => {
     if (!active) return
-    frame = requestAnimationFrame(render)
+    requestAnimationFrame(render)
     camera.lookAt(look)
     renderer.render(scene, camera)
   }
