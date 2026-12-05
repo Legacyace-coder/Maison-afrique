@@ -1511,3 +1511,209 @@ button:focus-visible {
     animation: none;
   }
 }
+
+
+/* INNER PAGE EDITORIAL ART DIRECTION */
+.editorial-kicker,
+.collection-rule,
+.form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.collection-heading {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: end;
+  gap: 10%;
+  margin: 54px 0 58px;
+}
+.collection-heading h2,
+.development-overview h2,
+.about-manifesto h2,
+.viewing-introduction h2 {
+  margin: 0;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 1.02;
+}
+.collection-heading h2 em,
+.development-overview h2 em,
+.about-manifesto h2 em,
+.viewing-introduction h2 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+.collection-heading > p,
+.development-overview-copy > p:last-child,
+.about-manifesto > p:not(.eyebrow),
+.viewing-introduction > p {
+  max-width: 470px;
+  color: #bcb4a7;
+  font-size: 13px;
+  line-height: 2.05;
+}
+.collection-rule {
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgb(255 255 255 / 16%);
+  color: #8f877a;
+}
+.collection-intro .filter-bar {
+  margin-top: 34px;
+}
+.development-overview {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: end;
+  gap: 9%;
+  padding: 115px 12%;
+  background: #e8e1d5;
+  color: var(--dark);
+}
+.development-overview .eyebrow {
+  color: #8c7653;
+}
+.development-overview h2 {
+  color: #25231f;
+}
+.development-overview-copy > p:last-child {
+  margin-top: 28px;
+  color: #716a5f;
+}
+.development-metrics {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid #c9bead;
+}
+.development-metrics > div {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid #c9bead;
+}
+.development-metrics strong {
+  color: #9b8055;
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 400;
+}
+.development-metrics span {
+  color: #514b41;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  line-height: 1.7;
+}
+.about-manifesto {
+  padding: 135px 18%;
+  background: #e8e1d5;
+  color: var(--dark);
+  text-align: center;
+}
+.about-manifesto .eyebrow {
+  color: #8c7653;
+}
+.about-manifesto h2 {
+  margin: 35px auto 28px;
+  color: #25231f;
+}
+.about-manifesto > p:not(.eyebrow) {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #716a5f;
+}
+.manifesto-signature {
+  display: inline-block;
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid #c9bead;
+  color: #8c7653;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+.about-principles .editorial-kicker {
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgb(255 255 255 / 15%);
+}
+.viewing-introduction {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: end;
+  gap: 10%;
+  padding: 110px 12% 75px;
+  background: #e8e1d5;
+}
+.viewing-introduction .eyebrow {
+  color: #8c7653;
+}
+.viewing-introduction h2 {
+  color: #25231f;
+}
+.viewing-introduction h2 em {
+  color: #9b8055;
+}
+.viewing-introduction > p {
+  color: #716a5f;
+}
+.form-heading {
+  margin-bottom: 45px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgb(255 255 255 / 16%);
+}
+.form-heading span:last-child {
+  color: #8f877a;
+  font-size: 8px;
+}
+@media (max-width: 900px) {
+  .collection-heading,
+  .development-overview,
+  .viewing-introduction {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .development-overview {
+    padding: 85px 8%;
+  }
+  .about-manifesto {
+    padding: 100px 8%;
+  }
+  .viewing-introduction {
+    padding: 85px 8% 55px;
+  }
+}
+@media (max-width: 600px) {
+  .editorial-kicker,
+  .collection-rule,
+  .form-heading {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+  }
+  .collection-heading {
+    margin: 38px 0;
+  }
+  .collection-heading h2,
+  .development-overview h2,
+  .about-manifesto h2,
+  .viewing-introduction h2 {
+    font-size: clamp(42px, 12vw, 60px);
+  }
+  .collection-rule span:last-child {
+    text-align: right;
+  }
+  .development-overview {
+    padding: 75px 7%;
+  }
+  .about-manifesto {
+    padding: 85px 7%;
+  }
+  .viewing-introduction {
+    padding: 75px 7% 45px;
+  }
+}
