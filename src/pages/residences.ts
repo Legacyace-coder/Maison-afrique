@@ -1,3 +1,4 @@
+import { mountJourney } from '../journey'
 import { residences } from '../data'
 import { ctaBand, pageHero, residenceCard } from '../render'
 import { renderShell, setMeta } from '../shell'
@@ -5,7 +6,7 @@ import { renderShell, setMeta } from '../shell'
 const regions = ['All', ...new Set(residences.map((r) => r.region))]
 
 renderShell('residences', `
-  ${pageHero('A CURATED COLLECTION', 'Exceptional <em>residences.</em>', 'Distinctive homes across Africa, each presented as a place to be experienced rather than a listing to be scanned.')}
+  ${pageHero('A CURATED COLLECTION', 'Exceptional <em>residences.</em>', 'Distinctive homes across Africa, each presented as a place to be experienced rather than a listing to be scanned.', 'residences')}
 
   <section class="page-section">
     <div class="filter-bar" role="group" aria-label="Filter by region">
@@ -17,6 +18,8 @@ renderShell('residences', `
 
   ${ctaBand()}
 `)
+
+mountJourney('residences')
 
 setMeta('The Residence Collection', 'A curated collection of exceptional residences across Africa.', '/residences')
 
