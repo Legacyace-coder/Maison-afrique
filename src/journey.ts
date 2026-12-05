@@ -1,0 +1,195 @@
+import * as THREE from 'three'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { pixelRatio, settings } from './quality'
+
+gsap.registerPlugin(ScrollTrigger)
+
+export type JourneyKind = 'residences' | 'developments' | 'about' | 'private-viewing' | 'residence'
+
+const stone = new THREE.MeshStandardMaterial({ color: '#c9b99f', roughness: 0.78 })
+const paleStone = new THREE.MeshStandardMaterial({ color: '#e1d8c9', roughness: 0.82 })
+const darkStone = new THREE.MeshStandardMaterial({ color: '#393832', roughness: 0.86 })
+const bronze = new THREE.MeshStandardMaterial({ color: '#a48659', metalness: 0.68, roughness: 0.34 })
+const glass = new THREE.MeshPhysicalMaterial({ color: '#78908e', metalness: 0.18, roughness: 0.12, transparent: true, opacity: 0.62 })
+const green = new THREE.MeshStandardMaterial({ color: '#455642', roughness: 1 })
+const water = new THREE.MeshPhysicalMaterial({ color: '#718b86', metalness: 0.3, roughness: 0.18, transparent: true, opacity: 0.82 })
+
+function block(parent: THREE.Group, w: number, h: number, d: number, material: THREE.Material, x: number, y: number, z: number) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material)
+  mesh.position.set(x, y, z)
+  mesh.castShadow = true
+  mesh.receiveShadow = true
+  parent.add(mesh)
+  return mesh
+}
+
+function makeVilla(parent: THREE.Group, x: number, z: number, scale = 1, variant = 0) {
+  const house = new THREE.Group()
+  house.position.set(x, 0, z)
+  house.scale.setScalar(scale)
+  parent.add(house)
+  block(house, 5.4, 2.7, 4.1, variant === 1 ? paleStone : stone, 0, 1.35, 0)
+  block(house, 6.2, 0.24, 4.8, darkStone, 0, 2.82, 0)
+  block(house, 3.7, 2.25, 0.12, glass, 0, 1.35, 2.08)
+  for (let i = 0; i < 7; i++) block(house, 0.09, 2.55, 0.16, bronze, -1.45 + i * 0.48, 1.35, 2.18)
+  block(house, 2.2, 0.16, 1.3, paleStone, 0, 0.95, 2.9)
+  block(house, 5.7, 0.16, 1.9, variant === 2 ? water : paleStone, 0, 0.08, 3.55)
+  return house
+}
+
+function makeTree(parent: THREE.Group, x: number, z: number, scale = 1) {
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 1.4, 7), bronze)
+  trunk.position.set(x, 0.7 * scale, z)
+  trunk.scale.setScalar(scale)
+  parent.add(trunk)
+  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.9, 9, 7), green)
+  crown.position.set(x, 1.9 * scale, z)
+  crown.scale.set(1, 1.25, 1)
+  crown.scale.multiplyScalar(scale)
+  parent.add(crown)
+}
+
+function buildScene(kind: JourneyKind, scene: THREE.Scene) {
+  const world = new THREE.Group()
+  scene.add(world)
+  const ground = block(world, 70, 0.3, 70, darkStone, 0, -0.28, 0)
+  ground.receiveShadow = true
+
+  if (kind === 'residences' || kind === 'residence') {
+    block(world, 70, 0.12, 70, green, 0, -0.08, 0)
+    makeVilla(world, -8, -2, 1.12, 0)
+    makeVilla(world, 0, -12, 0.92, 1)
+    makeVilla(world, 8, -22, 1.18, 2)
+    for (const [x, z] of [[-13, 3], [-3, 5], [9, 2], [13, -13], [-12, -18], [5, -30], [-7, -30]] as number[][]) makeTree(world, x, z, 1.1)
+    block(world, 6, 0.12, 4, water, -8, 0.04, 1)
+    block(world, 5, 0.12, 4, water, 0, 0.04, -9)
+    block(world, 7, 0.12, 4, water, 8, 0.04, -19)
+  } else if (kind === 'developments') {
+    block(world, 70, 0.12, 70, green, 0, -0.08, 0)
+    for (let i = 0; i < 8; i++) {
+      const z = 8 - i * 5.2
+      block(world, 1.3, 0.08, 42, bronze, -18 + i * 5.1, 0.02, -8)
+      makeVilla(world, -13 + (i % 4) * 8.5, z, 0.48 + (i % 3) * 0.08, i % 3)
+      makeTree(world, -18 + i * 5, z - 2, 0.75)
+      makeTree(world, -18 + i * 5, z + 2.4, 0.75)
+    }
+    block(world, 3, 0.08, 46, water, 19, 0.04, -7)
+  } else if (kind === 'about') {
+    const heights = [5, 8, 6.2, 9.5, 5.8]
+    heights.forEach((height, i) => {
+      const x = (i - 2) * 4.4
+      block(world, 1.35, height, 1.35, i % 2 ? paleStone : stone, x, height / 2, -5 - i * 1.2)
+      block(world, 1.6, 0.16, 1.6, bronze, x, height + 0.12, -5 - i * 1.2)
+    })
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(5.5, 0.08, 12, 80), bronze)
+    ring.rotation.x = Math.PI / 2
+    ring.position.set(0, 4, -13)
+    world.add(ring)
+    block(world, 22, 0.18, 1.3, paleStone, 0, 0.1, 2)
+    for (let i = 0; i < 6; i++) {
+      const slab = block(world, 2.1, 0.22, 2.1, [stone, paleStone, darkStone, bronze, glass, green][i], -8.5 + i * 3.4, 0.45, 5)
+      slab.rotation.y = i * 0.12
+    }
+  } else {
+    // Private arrival: a long colonnaded gallery leading to a quiet reception salon.
+    block(world, 11, 0.16, 34, paleStone, 0, 0.02, -9)
+    for (let i = 0; i < 7; i++) {
+      const z = 5 - i * 4.5
+      block(world, 0.42, 5.2, 0.42, stone, -5, 2.6, z)
+      block(world, 0.42, 5.2, 0.42, stone, 5, 2.6, z)
+      block(world, 10.8, 0.24, 1.1, darkStone, 0, 5.2, z)
+      const light = new THREE.PointLight('#f2d7a8', 1.6, 8)
+      light.position.set(0, 4.5, z - 1.5)
+      world.add(light)
+    }
+    block(world, 7, 3.8, 0.3, bronze, 0, 1.9, -23)
+    block(world, 5.8, 3.1, 0.12, glass, 0, 1.7, -22.78)
+    block(world, 13, 0.2, 9, darkStone, 0, 0.08, -30)
+    block(world, 5.5, 0.7, 1.5, paleStone, 0, 0.55, -31)
+    block(world, 0.18, 2.2, 0.18, bronze, -2.1, 1.3, -31.3)
+    block(world, 0.18, 2.2, 0.18, bronze, 2.1, 1.3, -31.3)
+  }
+  return world
+}
+
+export function mountJourney(kind: JourneyKind) {
+  const host = document.querySelector<HTMLElement>('[data-journey-host]')
+  const canvas = host?.querySelector<HTMLCanvasElement>('canvas')
+  if (!host || !canvas) return
+
+  const scene = new THREE.Scene()
+  scene.background = new THREE.Color(kind === 'about' ? '#292822' : '#77766d')
+  scene.fog = new THREE.Fog(scene.background, 24, 72)
+  const camera = new THREE.PerspectiveCamera(38, host.clientWidth / Math.max(1, host.clientHeight), 0.1, 120)
+  camera.position.set(13, 9, 24)
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: settings.antialias, alpha: false, powerPreference: 'low-power' })
+  renderer.setPixelRatio(pixelRatio())
+  renderer.setSize(host.clientWidth, host.clientHeight)
+  renderer.shadowMap.enabled = settings.antialias
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  renderer.outputColorSpace = THREE.SRGBColorSpace
+  renderer.toneMapping = THREE.ACESFilmicToneMapping
+  renderer.toneMappingExposure = 1.12
+
+  const world = buildScene(kind, scene)
+  scene.add(new THREE.HemisphereLight('#e8dfce', '#33342d', 2))
+  const sun = new THREE.DirectionalLight('#ffe2bd', 3)
+  sun.position.set(-12, 20, 12)
+  sun.castShadow = settings.antialias
+  sun.shadow.mapSize.set(settings.shadowMapSize, settings.shadowMapSize)
+  scene.add(sun)
+  const fill = new THREE.DirectionalLight('#d0d9d2', 1.1)
+  fill.position.set(12, 8, -16)
+  scene.add(fill)
+
+  const target = new THREE.Vector3(0, 1.5, -8)
+  const start = { x: 13, y: 9, z: 24, tx: 0, ty: 1.5, tz: -8 }
+  const finish = kind === 'private-viewing'
+    ? { x: 0, y: 2.1, z: -20, tx: 0, ty: 2.1, tz: -31 }
+    : kind === 'about'
+      ? { x: 0, y: 4.5, z: 9, tx: 0, ty: 3.2, tz: -8 }
+      : { x: 12, y: 5.5, z: -31, tx: 8, ty: 1.4, tz: -22 }
+
+  camera.position.set(start.x, start.y, start.z)
+  const look = new THREE.Vector3(start.tx, start.ty, start.tz)
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  let frame = 0
+  let active = true
+  const render = () => {
+    if (!active) return
+    frame = requestAnimationFrame(render)
+    camera.lookAt(look)
+    renderer.render(scene, camera)
+  }
+  render()
+
+  if (!reduced) {
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: host,
+        start: 'top top',
+        end: '+=230%',
+        pin: true,
+        scrub: 1,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+      },
+    })
+    timeline.to(camera.position, { x: finish.x, y: finish.y, z: finish.z, ease: 'none', duration: 1 }, 0)
+    timeline.to(look, { x: finish.tx, y: finish.ty, z: finish.tz, ease: 'none', duration: 1 }, 0)
+    if (kind === 'about') timeline.to(world.rotation, { y: Math.PI * 0.22, ease: 'none', duration: 1 }, 0)
+    ScrollTrigger.refresh()
+  }
+
+  const resize = () => {
+    const width = host.clientWidth
+    const height = host.clientHeight
+    camera.aspect = width / Math.max(1, height)
+    camera.updateProjectionMatrix()
+    renderer.setSize(width, height)
+  }
+  window.addEventListener('resize', resize)
+  document.addEventListener('visibilitychange', () => { active = !document.hidden; if (active) render() })
+  host.classList.add('journey-ready')
+}
