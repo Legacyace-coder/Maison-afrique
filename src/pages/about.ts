@@ -1,3 +1,4 @@
+import { mountJourney } from '../journey'
 import { ctaBand, pageHero } from '../render'
 import { renderShell, setMeta } from '../shell'
 
@@ -9,7 +10,7 @@ const principles = [
 ]
 
 renderShell('about', `
-  ${pageHero('ABOUT MAISON AFRIQUE', 'A private gateway into <em>exceptional</em> properties.', 'Maison Afrique presents exceptional residences as places to be experienced, not listings to be scrolled. Our standard of living is defined by architecture, craft and calm.')}
+  ${pageHero('ABOUT MAISON AFRIQUE', 'A private gateway into <em>exceptional</em> properties.', 'Maison Afrique presents exceptional residences as places to be experienced, not listings to be scrolled. Our standard of living is defined by architecture, craft and calm.', 'about')}
 
   <section class="page-section">
     <div class="space-grid">
@@ -24,5 +25,7 @@ renderShell('about', `
 
   ${ctaBand()}
 `)
+
+mountJourney('about')
 
 setMeta('About', 'Maison Afrique is a private digital gateway into exceptional properties.', '/about')
