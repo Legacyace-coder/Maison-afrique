@@ -1,5 +1,6 @@
 import type { Residence } from './data'
 import { escapeHtml } from './shell'
+import type { JourneyKind } from './journey'
 
 // Residence artwork: photography when available, otherwise a tonal architectural placeholder.
 export function residenceArt(r: Residence, label = 'CONCEPT') {
@@ -24,11 +25,15 @@ export function residenceCard(r: Residence) {
   `
 }
 
-export const pageHero = (eyebrow: string, title: string, intro: string) => `
-  <section class="page-hero">
-    <p class="eyebrow">${eyebrow}</p>
-    <h1>${title}</h1>
-    <p class="page-intro">${intro}</p>
+export const pageHero = (eyebrow: string, title: string, intro: string, journey?: JourneyKind) => `
+  <section class="page-hero${journey ? ' journey-hero' : ''}" ${journey ? `data-journey-host data-journey="${journey}"` : ''}>
+    ${journey ? '<div class="journey-scene"><canvas aria-hidden="true"></canvas></div><div class="journey-overlay"></div>' : ''}
+    <div class="page-hero-content">
+      <p class="eyebrow">${eyebrow}</p>
+      <h1>${title}</h1>
+      <p class="page-intro">${intro}</p>
+      ${journey ? '<span class="journey-scroll">SCROLL TO EXPLORE <i></i></span>' : ''}
+    </div>
   </section>
 `
 
