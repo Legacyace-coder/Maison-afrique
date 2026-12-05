@@ -1,9 +1,10 @@
+import { mountJourney } from '../journey'
 import { developments } from '../data'
 import { ctaBand, pageHero } from '../render'
 import { escapeHtml, renderShell, setMeta } from '../shell'
 
 renderShell('developments', `
-  ${pageHero('DEVELOPMENTS', 'Places designed with <em>identity.</em>', 'Beyond individual residences, Maison Afrique is shaping small, distinctive communities where architecture, landscape and service are considered together.')}
+  ${pageHero('DEVELOPMENTS', 'Places designed with <em>identity.</em>', 'Beyond individual residences, Maison Afrique is shaping small, distinctive communities where architecture, landscape and service are considered together.', 'developments')}
 
   <section class="page-section">
     <div class="dev-list">
@@ -26,5 +27,7 @@ renderShell('developments', `
 
   ${ctaBand()}
 `)
+
+mountJourney('developments')
 
 setMeta('Developments', 'Maison Afrique developments: distinctive communities designed with identity and place.', '/developments')
