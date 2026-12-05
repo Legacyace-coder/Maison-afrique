@@ -5,7 +5,7 @@ import * as THREE from 'three'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { buildPrivateWing } from './wing'
-import { createIcons, ArrowUp, ArrowUpRight } from 'lucide'
+import { createIcons, ArrowUpRight } from 'lucide'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -22,7 +22,7 @@ app.innerHTML = `
   </div>
 
   <header class="site-header" id="header">
-    <a href="#" class="brand">
+    <a href="/" class="brand" aria-label="Maison Afrique home">
       <span class="brand-main">MAISON</span>
       <span class="brand-sub">AFRIQUE</span>
     </a>
@@ -62,25 +62,6 @@ app.innerHTML = `
       <div class="hero-topline">
         <span>EXCEPTIONAL REAL ESTATE</span>
         <span>AFRICA · WORLDWIDE</span>
-      </div>
-
-      <div class="hero-content">
-        <p class="eyebrow hero-eyebrow">A NEW PERSPECTIVE ON LUXURY</p>
-
-        <h1>
-          The art of<br />
-          <em>extraordinary</em><br />
-          living.
-        </h1>
-
-        <p class="hero-description">
-          Distinctive residences. Inspired architecture.
-          A world shaped around the exceptional.
-        </p>
-
-        <a href="#residences" class="hero-button">
-          EXPLORE OUR WORLD <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-        </a>
       </div>
 
       <div class="room-captions" aria-live="polite">
@@ -132,108 +113,6 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="introduction section-light" id="philosophy">
-      <div class="section-index">01 / OUR PHILOSOPHY</div>
-
-      <div class="intro-grid">
-        <div class="intro-heading">
-          <p class="eyebrow">BEYOND THE ORDINARY</p>
-          <h2>
-            A home is more<br />
-            than a place.<br />
-            <em>It is a feeling.</em>
-          </h2>
-        </div>
-
-        <div class="intro-copy">
-          <p>
-            At Maison Afrique, we believe exceptional living
-            begins with exceptional spaces. We bring together
-            architectural character, thoughtful design and
-            distinctive locations to present a new expression
-            of contemporary luxury.
-          </p>
-
-          <a href="/about" class="text-link">
-            DISCOVER OUR PHILOSOPHY <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-          </a>
-        </div>
-      </div>
-
-      <div class="intro-footer">
-        <span>ARCHITECTURE</span>
-        <span>DESIGN</span>
-        <span>EXPERIENCE</span>
-        <span>EXCELLENCE</span>
-      </div>
-    </section>
-
-    <section class="residences section-dark" id="residences">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">A CURATED COLLECTION</p>
-          <h2>Exceptional <em>residences.</em></h2>
-        </div>
-        <span class="section-index">02 / THE COLLECTION</span>
-      </div>
-
-      <div class="residence-feature">
-        <div class="residence-image">
-          <img
-            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400&q=75"
-            decoding="async"
-            alt="Contemporary luxury residence with expansive architectural glazing"
-            loading="lazy"
-          />
-          <span class="image-label">SIGNATURE RESIDENCE · CONCEPT</span>
-        </div>
-
-        <div class="residence-details">
-          <div>
-            <p class="eyebrow">THE MAISON COLLECTION</p>
-            <h3>The Residence<br /><em>at Horizon.</em></h3>
-            <p class="residence-description">
-              An expression of modern architecture,
-              natural materials and timeless elegance.
-            </p>
-          </div>
-          <a href="/residences/the-residence-at-horizon" class="round-link" aria-label="View The Residence at Horizon"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-        </div>
-      </div>
-      <a href="/residences" class="text-link collection-link">
-        VIEW THE FULL COLLECTION <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-      </a>
-    </section>
-
-    <section class="statement section-light" id="developments">
-      <p class="eyebrow">A DISTINCTIVE POINT OF VIEW</p>
-      <h2>
-        Rooted in identity.<br />
-        <em>Designed for the world.</em>
-      </h2>
-      <p>
-        Where African inspiration meets international
-        architectural expression.
-      </p>
-      <a href="/developments" class="text-link statement-link">
-        EXPLORE OUR DEVELOPMENTS <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-      </a>
-    </section>
-
-    <section class="contact-section" id="contact">
-      <div class="contact-inner">
-        <p class="eyebrow">YOUR NEXT CHAPTER</p>
-        <h2>Discover a world<br />of <em>possibilities.</em></h2>
-        <a href="/private-viewing" class="hero-button">
-          REQUEST A PRIVATE VIEWING <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-        </a>
-      </div>
-      <footer>
-        <a href="#" class="footer-brand">MAISON AFRIQUE</a>
-        <span>© 2026 MAISON AFRIQUE. CONCEPT PROJECT.</span>
-        <a href="#hero">BACK TO TOP <i data-lucide="arrow-up" aria-hidden="true"></i></a>
-      </footer>
-    </section>
   </main>
 `
 
@@ -241,7 +120,7 @@ app.innerHTML = `
 // THREE.JS — PROCEDURAL ARCHITECTURAL ENVIRONMENT
 // --------------------------------------------------
 
-createIcons({ icons: { ArrowUp, ArrowUpRight } })
+createIcons({ icons: { ArrowUpRight } })
 
 const canvas = document.querySelector<HTMLCanvasElement>(
   '#architecture-canvas'
@@ -856,7 +735,7 @@ for (const [room, [start, end]] of Object.entries(roomWindows)) {
 }
 
 // Fade the introductory typography as the journey begins
-walkthrough.to('.hero-content, .hero-topline, .hero-bottom', {
+walkthrough.to('.hero-topline, .hero-bottom', {
   opacity: 0,
   duration: 0.18,
   stagger: 0,
@@ -920,41 +799,16 @@ introTimeline
     opacity: 0,
     duration: 0.8,
   }, '-=0.2')
-  .from('.hero-eyebrow', {
-    y: 20,
+  .from('.hero-topline', {
     opacity: 0,
-    duration: 0.8,
+    y: 12,
+    duration: 0.7,
   }, '-=0.3')
-  .from('.hero-content h1', {
-    y: 55,
-    opacity: 0,
-    duration: 1.1,
-  }, '-=0.5')
-  .from('.hero-description, .hero-button', {
-    y: 20,
-    opacity: 0,
-    stagger: 0.2,
-    duration: 0.8,
-  }, '-=0.5')
   .from('.hero-bottom', {
     opacity: 0,
     y: 15,
     duration: 0.7,
-  }, '-=0.3')
-
-gsap.utils.toArray<HTMLElement>('.intro-heading, .intro-copy, .residence-feature, .statement h2').forEach((element) => {
-  gsap.from(element, {
-    y: 45,
-    opacity: 0,
-    duration: 1,
-    ease: 'power3.out',
-    scrollTrigger: {
-      trigger: element,
-      start: 'top 85%',
-      once: true,
-    },
-  })
-})
+  }, '-=0.35')
 
 // Mobile navigation
 const menuToggle = document.querySelector<HTMLButtonElement>('#menu-toggle')

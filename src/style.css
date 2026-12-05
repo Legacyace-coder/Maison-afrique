@@ -1353,3 +1353,18 @@ button:focus-visible {
 .skip-link:focus {
   top: 16px;
 }
+
+
+/* HOME WALKTHROUGH — FULL-VIEWPORT EXPERIENCE */
+.hero {
+  min-height: 100svh;
+  height: 100svh;
+  max-height: none;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    min-height: 100svh;
+    height: 100svh;
+  }
+}
