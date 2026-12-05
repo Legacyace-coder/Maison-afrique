@@ -22,7 +22,7 @@ app.innerHTML = `
   </div>
 
   <header class="site-header" id="header">
-    <a href="#" class="brand">
+    <a href="/" class="brand" aria-label="Maison Afrique home">
       <span class="brand-main">MAISON</span>
       <span class="brand-sub">AFRIQUE</span>
     </a>
