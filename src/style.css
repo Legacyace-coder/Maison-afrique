@@ -1369,3 +1369,145 @@ button:focus-visible {
     height: 100svh;
   }
 }
+
+
+/* DISTINCT PAGE JOURNEYS */
+.journey-hero {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  height: 100svh;
+  padding: 0 12% 11%;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  border-bottom: 0;
+  background: #292822;
+}
+
+.journey-scene,
+.journey-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.journey-scene {
+  z-index: -2;
+}
+
+.journey-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.journey-overlay {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(18 18 16 / 76%), rgb(18 18 16 / 20%) 78%),
+    linear-gradient(0deg, rgb(18 18 16 / 86%), transparent 72%);
+  pointer-events: none;
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 100%);
+  padding-top: 150px;
+}
+
+.journey-hero h1 {
+  max-width: 760px;
+  margin: 26px 0 22px;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: clamp(58px, 8vw, 108px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -1.6px;
+}
+
+.journey-hero h1 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.journey-hero .page-intro {
+  max-width: 560px;
+  color: rgb(240 236 228 / 78%);
+}
+
+.journey-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 44px;
+  color: rgb(240 236 228 / 68%);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.journey-scroll i {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.journey-hero.journey-ready .journey-scene canvas {
+  animation: journey-arrive 1.1s ease both;
+}
+
+@keyframes journey-arrive {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.residence-hero.journey-hero {
+  height: 100svh;
+  min-height: 100svh;
+  padding: 0;
+}
+
+.residence-hero .journey-scene,
+.residence-hero .journey-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.residence-hero .residence-hero-text {
+  bottom: 10%;
+}
+
+@media (max-width: 900px) {
+  .journey-hero {
+    padding-right: 8%;
+    padding-left: 8%;
+  }
+}
+
+@media (max-width: 720px) {
+  .journey-hero {
+    padding: 0 7% 15%;
+  }
+
+  .journey-hero h1 {
+    font-size: clamp(54px, 13vw, 78px);
+  }
+
+  .journey-scroll {
+    margin-top: 30px;
+  }
+
+  .residence-hero .residence-hero-text {
+    right: 7%;
+    left: 7%;
+    bottom: 13%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-hero.journey-ready .journey-scene canvas {
+    animation: none;
+  }
+}
