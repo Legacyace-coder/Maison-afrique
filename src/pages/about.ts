@@ -12,7 +12,15 @@ const principles = [
 renderShell('about', `
   ${pageHero('ABOUT MAISON AFRIQUE', 'A private gateway into <em>exceptional</em> properties.', 'Maison Afrique presents exceptional residences as places to be experienced, not listings to be scrolled. Our standard of living is defined by architecture, craft and calm.', 'about')}
 
-  <section class="page-section">
+  <section class="about-manifesto">
+    <p class="eyebrow">OUR POINT OF VIEW</p>
+    <h2>Luxury is not excess.<br /><em>It is intention.</em></h2>
+    <p>It is the way light enters a room. The honesty of a material. The quiet confidence of a proportion that feels right. Maison Afrique exists to bring those qualities into focus and connect exceptional places with the people who will value them.</p>
+    <span class="manifesto-signature">MAISON AFRIQUE — THE ART OF EXCEPTIONAL LIVING</span>
+  </section>
+
+  <section class="page-section about-principles">
+    <div class="editorial-kicker"><span>THE PRINCIPLES</span><span>01 — 04</span></div>
     <div class="space-grid">
       ${principles.map(([t, d], i) => `
         <article>
