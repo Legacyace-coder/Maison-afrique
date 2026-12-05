@@ -50,7 +50,7 @@ function makeTree(parent: THREE.Group, x: number, z: number, scale = 1) {
   parent.add(crown)
 }
 
-function buildScene(kind: JourneyKind, scene: THREE.Scene) {
+function buildScene(kind: JourneyKind, scene: THREE.Scene, residenceSlug = '') {
   const world = new THREE.Group()
   scene.add(world)
   const ground = block(world, 70, 0.3, 70, darkStone, 0, -0.28, 0)
@@ -58,13 +58,49 @@ function buildScene(kind: JourneyKind, scene: THREE.Scene) {
 
   if (kind === 'residences' || kind === 'residence') {
     block(world, 70, 0.12, 70, green, 0, -0.08, 0)
-    makeVilla(world, -8, -2, 1.12, 0)
-    makeVilla(world, 0, -12, 0.92, 1)
-    makeVilla(world, 8, -22, 1.18, 2)
-    for (const [x, z] of [[-13, 3], [-3, 5], [9, 2], [13, -13], [-12, -18], [5, -30], [-7, -30]] as number[][]) makeTree(world, x, z, 1.1)
-    block(world, 6, 0.12, 4, water, -8, 0.04, 1)
-    block(world, 5, 0.12, 4, water, 0, 0.04, -9)
-    block(world, 7, 0.12, 4, water, 8, 0.04, -19)
+    if (kind === 'residences') {
+      makeVilla(world, -8, -2, 1.12, 0)
+      makeVilla(world, 0, -12, 0.92, 1)
+      makeVilla(world, 8, -22, 1.18, 2)
+      for (const [x, z] of [[-13, 3], [-3, 5], [9, 2], [13, -13], [-12, -18], [5, -30], [-7, -30]] as number[][]) makeTree(world, x, z, 1.1)
+      block(world, 6, 0.12, 4, water, -8, 0.04, 1)
+      block(world, 5, 0.12, 4, water, 0, 0.04, -9)
+      block(world, 7, 0.12, 4, water, 8, 0.04, -19)
+    } else if (residenceSlug === 'villa-atlas') {
+      block(world, 13, 3.2, 0.35, stone, 0, 1.6, -8)
+      block(world, 13, 3.2, 0.35, stone, 0, 1.6, 7)
+      block(world, 0.35, 3.2, 15, stone, -6.3, 1.6, -0.5)
+      block(world, 0.35, 3.2, 15, stone, 6.3, 1.6, -0.5)
+      block(world, 4.2, 0.12, 8, water, 0, 0.08, -0.5)
+      for (const x of [-4.5, 4.5]) for (const z of [-5, 5]) block(world, 0.32, 3, 0.32, bronze, x, 1.5, z)
+      for (const [x, z] of [[-10, -8], [10, -8], [-10, 8], [10, 8]] as number[][]) makeTree(world, x, z, 1.4)
+    } else if (residenceSlug === 'maison-banana-island') {
+      block(world, 70, 0.12, 70, water, 0, -0.12, 0)
+      makeVilla(world, 0, -3, 1.25, 2)
+      block(world, 4, 0.2, 18, paleStone, 0, 0.05, 12)
+      block(world, 1.2, 0.2, 15, bronze, 0, 0.2, 18)
+      for (const x of [-9, 9]) block(world, 0.35, 4.2, 0.35, bronze, x, 2.1, -2)
+    } else if (residenceSlug === 'karen-garden-house') {
+      block(world, 11, 1.7, 4.2, stone, 0, 0.85, -4)
+      block(world, 12, 0.28, 5, darkStone, 0, 1.85, -4)
+      block(world, 8, 1.5, 0.12, glass, 0, 0.8, -1.85)
+      for (const [x, z] of [[-12, -8], [-9, 4], [10, -7], [13, 4], [-5, 10], [6, 10], [0, -14]] as number[][]) makeTree(world, x, z, 1.5)
+      block(world, 3, 0.12, 6, water, 0, 0.03, 3)
+    } else if (residenceSlug === 'zanzibar-shore-residence') {
+      block(world, 70, 0.12, 70, water, 0, -0.12, 0)
+      block(world, 13, 0.2, 7, paleStone, 0, 0.08, -2)
+      for (const x of [-4.5, 0, 4.5]) {
+        block(world, 0.25, 4.5, 0.25, bronze, x, 2.25, -4)
+        block(world, 0.25, 4.5, 0.25, bronze, x, 2.25, 1)
+      }
+      block(world, 14, 0.28, 7, darkStone, 0, 4.5, -1.5)
+      block(world, 12, 0.1, 3, water, 0, 0.04, 5)
+      for (const x of [-10, 10]) makeTree(world, x, -3, 1.7)
+    } else {
+      makeVilla(world, 0, -5, 1.25, 0)
+      block(world, 8, 0.12, 5, water, 0, 0.04, 1)
+      for (const [x, z] of [[-10, -2], [-10, 7], [10, -2], [10, 7], [-7, -12], [8, -12]] as number[][]) makeTree(world, x, z, 1.15)
+    }
   } else if (kind === 'developments') {
     block(world, 70, 0.12, 70, green, 0, -0.08, 0)
     for (let i = 0; i < 8; i++) {
@@ -113,7 +149,7 @@ function buildScene(kind: JourneyKind, scene: THREE.Scene) {
   return world
 }
 
-export function mountJourney(kind: JourneyKind) {
+export function mountJourney(kind: JourneyKind, residenceSlug = '') {
   const host = document.querySelector<HTMLElement>('[data-journey-host]')
   const canvas = host?.querySelector<HTMLCanvasElement>('canvas')
   if (!host || !canvas) return
@@ -132,7 +168,7 @@ export function mountJourney(kind: JourneyKind) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.12
 
-  const world = buildScene(kind, scene)
+  const world = buildScene(kind, scene, residenceSlug)
   scene.add(new THREE.HemisphereLight('#e8dfce', '#33342d', 2))
   const sun = new THREE.DirectionalLight('#ffe2bd', 3)
   sun.position.set(-12, 20, 12)
