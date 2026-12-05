@@ -1,5 +1,6 @@
+import { mountJourney } from '../journey'
 import { findResidence, residences } from '../data'
-import { pageHero, residenceArt, residenceCard } from '../render'
+import { pageHero, residenceCard } from '../render'
 import { escapeHtml, renderShell, setMeta } from '../shell'
 
 const slug = location.pathname.split('/').filter(Boolean).pop() ?? ''
@@ -25,8 +26,9 @@ if (!residence) {
   ]
 
   renderShell('residences', `
-    <section class="residence-hero">
-      ${residenceArt(residence)}
+    <section class="residence-hero journey-hero" data-journey-host data-journey="residence">
+      <div class="journey-scene"><canvas aria-hidden="true"></canvas></div>
+      <div class="journey-overlay"></div>
       <div class="residence-hero-text">
         <p class="eyebrow">${escapeHtml(residence.type.toUpperCase())} · ${escapeHtml(residence.location.toUpperCase())}</p>
         <h1>${escapeHtml(residence.name)}</h1>
@@ -85,6 +87,8 @@ if (!residence) {
   `)
 
   const path = `/residences/${residence.slug}`
+  mountJourney('residence', residence.slug)
+
   setMeta(residence.name, `${residence.name} — ${residence.tagline} ${residence.location}.`, path)
 
   const ld = document.createElement('script')

@@ -7,7 +7,7 @@
   "rewrites": [
     {
       "source": "/residences/:slug",
-      "destination": "/residence.html"
+      "destination": "/residence"
     }
   ],
   "headers": [

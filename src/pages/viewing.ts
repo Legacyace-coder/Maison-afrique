@@ -1,3 +1,4 @@
+import { mountJourney } from '../journey'
 import { residences } from '../data'
 import { pageHero } from '../render'
 import { renderShell, setMeta } from '../shell'
@@ -5,7 +6,7 @@ import { renderShell, setMeta } from '../shell'
 const preselected = new URLSearchParams(location.search).get('residence') ?? ''
 
 renderShell('private-viewing', `
-  ${pageHero('PRIVATE VIEWING', 'Request a <em>private viewing.</em>', 'Tell us a little about your interest and a member of the Maison Afrique team will respond personally, usually within one working day.')}
+  ${pageHero('PRIVATE VIEWING', 'Request a <em>private viewing.</em>', 'Tell us a little about your interest and a member of the Maison Afrique team will respond personally, usually within one working day.', 'private-viewing')}
 
   <section class="page-section form-section">
     <form id="enquiry" class="enquiry-form" novalidate>
@@ -64,6 +65,8 @@ renderShell('private-viewing', `
     </form>
   </section>
 `)
+
+mountJourney('private-viewing')
 
 setMeta('Private viewing', 'Request a private viewing or presentation of a Maison Afrique residence.', '/private-viewing')
 
