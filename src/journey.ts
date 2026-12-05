@@ -35,6 +35,22 @@ function makeVilla(parent: THREE.Group, x: number, z: number, scale = 1, variant
   for (let i = 0; i < 7; i++) block(house, 0.09, 2.55, 0.16, bronze, -1.45 + i * 0.48, 1.35, 2.18)
   block(house, 2.2, 0.16, 1.3, paleStone, 0, 0.95, 2.9)
   block(house, 5.7, 0.16, 1.9, variant === 2 ? water : paleStone, 0, 0.08, 3.55)
+
+  // Layered facade: recessed entry, vertical timber fins and a floating roof canopy.
+  block(house, 1.05, 2.15, 0.14, darkStone, -2.12, 1.18, 2.13)
+  block(house, 0.92, 2.05, 0.1, bronze, -2.12, 1.2, 2.22)
+  block(house, 6.8, 0.12, 2.1, paleStone, 0, 2.98, 0.25)
+  for (let i = 0; i < 9; i++) {
+    block(house, 0.055, 2.5, 0.11, bronze, -2.55 + i * 0.64, 1.35, 2.28)
+  }
+  // Deep reveals and clerestory glazing give the massing more architectural depth.
+  block(house, 4.4, 0.12, 0.16, bronze, 0, 2.42, 2.16)
+  block(house, 4.4, 0.12, 0.16, bronze, 0, 0.28, 2.16)
+  for (const x of [-2.8, 2.8]) {
+    block(house, 0.16, 2.75, 0.2, paleStone, x, 1.38, 2.18)
+    block(house, 0.18, 2.9, 0.18, bronze, x, 1.45, -1.9)
+  }
+  block(house, 3.2, 0.12, 2.2, paleStone, 0, 0.04, 4.55)
   return house
 }
 
@@ -103,30 +119,54 @@ function buildScene(kind: JourneyKind, scene: THREE.Scene, residenceSlug = '') {
     }
   } else if (kind === 'developments') {
     block(world, 70, 0.12, 70, green, 0, -0.08, 0)
+    // Aerial masterplan: a central arrival boulevard, planted plots and a waterside edge.
+    block(world, 5.2, 0.08, 52, paleStone, -2, 0.04, -8)
+    block(world, 0.22, 0.1, 52, bronze, -4.5, 0.1, -8)
+    block(world, 0.22, 0.1, 52, bronze, 0.5, 0.1, -8)
     for (let i = 0; i < 8; i++) {
       const z = 8 - i * 5.2
-      block(world, 1.3, 0.08, 42, bronze, -18 + i * 5.1, 0.02, -8)
-      makeVilla(world, -13 + (i % 4) * 8.5, z, 0.48 + (i % 3) * 0.08, i % 3)
-      makeTree(world, -18 + i * 5, z - 2, 0.75)
-      makeTree(world, -18 + i * 5, z + 2.4, 0.75)
+      const x = -15 + (i % 2) * 17
+      block(world, 7.4, 0.08, 4.2, i % 2 ? stone : paleStone, x, 0.02, z)
+      makeVilla(world, x, z - 0.5, 0.48 + (i % 3) * 0.08, i % 3)
+      for (const dx of [-4.5, 4.5]) {
+        makeTree(world, x + dx, z - 2.1, 0.9)
+        makeTree(world, x + dx, z + 2.1, 0.9)
+      }
+      block(world, 2.2, 0.06, 1.1, green, x, 0.12, z + 3.2)
     }
+    // Landscaped commons, a pavilion and a long reflecting-water feature.
+    block(world, 8, 0.12, 13, green, 8, 0.02, -9)
+    block(world, 4.5, 0.18, 3.8, darkStone, 8, 0.22, -9)
+    for (const x of [6, 10]) block(world, 0.16, 2.7, 0.16, bronze, x, 1.5, -9)
     block(world, 3, 0.08, 46, water, 19, 0.04, -7)
+    for (let i = 0; i < 7; i++) {
+      block(world, 0.6, 0.08, 2.4, paleStone, 14.5, 0.08, -25 + i * 5.8)
+    }
   } else if (kind === 'about') {
+    // A sculptural sequence of African-inspired material forms and monumental arches.
     const heights = [5, 8, 6.2, 9.5, 5.8]
     heights.forEach((height, i) => {
       const x = (i - 2) * 4.4
       block(world, 1.35, height, 1.35, i % 2 ? paleStone : stone, x, height / 2, -5 - i * 1.2)
       block(world, 1.6, 0.16, 1.6, bronze, x, height + 0.12, -5 - i * 1.2)
+      block(world, 1.5, 0.12, 1.5, darkStone, x, 0.08, -5 - i * 1.2)
     })
     const ring = new THREE.Mesh(new THREE.TorusGeometry(5.5, 0.08, 12, 80), bronze)
     ring.rotation.x = Math.PI / 2
     ring.position.set(0, 4, -13)
     world.add(ring)
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(4.1, 0.22, 14, 80, Math.PI), paleStone)
+    arch.rotation.z = Math.PI
+    arch.position.set(0, 3.2, -17)
+    world.add(arch)
     block(world, 22, 0.18, 1.3, paleStone, 0, 0.1, 2)
     for (let i = 0; i < 6; i++) {
       const slab = block(world, 2.1, 0.22, 2.1, [stone, paleStone, darkStone, bronze, glass, green][i], -8.5 + i * 3.4, 0.45, 5)
       slab.rotation.y = i * 0.12
+      block(world, 2.1, 0.06, 2.1, bronze, -8.5 + i * 3.4, 0.59, 5)
     }
+    // Fine vertical fins evoke carved screens and the rhythm of a shaded veranda.
+    for (let i = 0; i < 17; i++) block(world, 0.08, 4.8, 0.12, bronze, -8 + i, 2.4, -20)
   } else {
     // Private arrival: a long colonnaded gallery leading to a quiet reception salon.
     block(world, 11, 0.16, 34, paleStone, 0, 0.02, -9)
@@ -179,12 +219,22 @@ export function mountJourney(kind: JourneyKind, residenceSlug = '') {
   fill.position.set(12, 8, -16)
   scene.add(fill)
 
-  const start = { x: 13, y: 9, z: 24, tx: 0, ty: 1.5, tz: -8 }
+  const start = kind === 'private-viewing'
+    ? { x: 9, y: 6.5, z: 19, tx: 0, ty: 2.2, tz: -7 }
+    : kind === 'about'
+      ? { x: 15, y: 8, z: 22, tx: 0, ty: 3.2, tz: -10 }
+      : kind === 'developments'
+        ? { x: 22, y: 18, z: 30, tx: 0, ty: 0.5, tz: -9 }
+        : { x: 14, y: 8, z: 21, tx: 0, ty: 1.6, tz: -7 }
   const finish = kind === 'private-viewing'
     ? { x: 0, y: 2.1, z: -20, tx: 0, ty: 2.1, tz: -31 }
     : kind === 'about'
-      ? { x: 0, y: 4.5, z: 9, tx: 0, ty: 3.2, tz: -8 }
-      : { x: 12, y: 5.5, z: -31, tx: 8, ty: 1.4, tz: -22 }
+      ? { x: -10, y: 3.8, z: -9, tx: 0, ty: 3.2, tz: -17 }
+      : kind === 'developments'
+        ? { x: 20, y: 7, z: -31, tx: 9, ty: 1.2, tz: -18 }
+        : kind === 'residences'
+          ? { x: 11, y: 5.2, z: -30, tx: 8, ty: 1.3, tz: -22 }
+          : { x: 8, y: 4.8, z: -18, tx: 0, ty: 1.3, tz: -5 }
 
   camera.position.set(start.x, start.y, start.z)
   const look = new THREE.Vector3(start.tx, start.ty, start.tz)
