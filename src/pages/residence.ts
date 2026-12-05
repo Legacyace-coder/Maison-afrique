@@ -1,6 +1,6 @@
 import { mountJourney } from '../journey'
 import { findResidence, residences } from '../data'
-import { pageHero, residenceArt, residenceCard } from '../render'
+import { pageHero, residenceCard } from '../render'
 import { escapeHtml, renderShell, setMeta } from '../shell'
 
 const slug = location.pathname.split('/').filter(Boolean).pop() ?? ''
