@@ -15,9 +15,10 @@ const glass = new THREE.MeshPhysicalMaterial({ color: '#78908e', metalness: 0.18
 const green = new THREE.MeshStandardMaterial({ color: '#455642', roughness: 1 })
 const water = new THREE.MeshPhysicalMaterial({ color: '#718b86', metalness: 0.3, roughness: 0.18, transparent: true, opacity: 0.82 })
 
-function block(parent: THREE.Group, w: number, h: number, d: number, material: THREE.Material, x: number, y: number, z: number) {
+function block(parent: THREE.Group, w: number, h: number, d: number, material: THREE.Material, x: number, y: number, z: number, role = '') {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material)
   mesh.position.set(x, y, z)
+  if (role) mesh.userData.motionRole = role
   mesh.castShadow = true
   mesh.receiveShadow = true
   parent.add(mesh)
@@ -179,7 +180,17 @@ function buildScene(kind: JourneyKind, scene: THREE.Scene, residenceSlug = '') {
       light.position.set(0, 4.5, z - 1.5)
       world.add(light)
     }
-    block(world, 7, 3.8, 0.3, bronze, 0, 1.9, -23)
+    // A pair of hinged bronze doors gives this page an arrival sequence, not a fly-through.
+    for (const side of [-1, 1]) {
+      const hinge = new THREE.Group()
+      hinge.position.set(side * 3.4, 0, -23)
+      hinge.userData.motionRole = 'entry-door'
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(3.35, 3.8, 0.3), bronze)
+      panel.position.set(-side * 1.675, 1.9, 0)
+      panel.castShadow = true
+      hinge.add(panel)
+      world.add(hinge)
+    }
     block(world, 5.8, 3.1, 0.12, glass, 0, 1.7, -22.78)
     block(world, 13, 0.2, 9, darkStone, 0, 0.08, -30)
     block(world, 5.5, 0.7, 1.5, paleStone, 0, 0.55, -31)
@@ -219,25 +230,6 @@ export function mountJourney(kind: JourneyKind, residenceSlug = '') {
   fill.position.set(12, 8, -16)
   scene.add(fill)
 
-  const start = kind === 'private-viewing'
-    ? { x: 9, y: 6.5, z: 19, tx: 0, ty: 2.2, tz: -7 }
-    : kind === 'about'
-      ? { x: 15, y: 8, z: 22, tx: 0, ty: 3.2, tz: -10 }
-      : kind === 'developments'
-        ? { x: 22, y: 18, z: 30, tx: 0, ty: 0.5, tz: -9 }
-        : { x: 14, y: 8, z: 21, tx: 0, ty: 1.6, tz: -7 }
-  const finish = kind === 'private-viewing'
-    ? { x: 0, y: 2.1, z: -20, tx: 0, ty: 2.1, tz: -31 }
-    : kind === 'about'
-      ? { x: -10, y: 3.8, z: -9, tx: 0, ty: 3.2, tz: -17 }
-      : kind === 'developments'
-        ? { x: 20, y: 7, z: -31, tx: 9, ty: 1.2, tz: -18 }
-        : kind === 'residences'
-          ? { x: 11, y: 5.2, z: -30, tx: 8, ty: 1.3, tz: -22 }
-          : { x: 8, y: 4.8, z: -18, tx: 0, ty: 1.3, tz: -5 }
-
-  camera.position.set(start.x, start.y, start.z)
-  const look = new THREE.Vector3(start.tx, start.ty, start.tz)
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   let active = true
   const render = () => {
@@ -246,6 +238,20 @@ export function mountJourney(kind: JourneyKind, residenceSlug = '') {
     camera.lookAt(look)
     renderer.render(scene, camera)
   }
+
+  // Each destination has its own motion grammar. The scene is not a shared camera
+  // tween: it is a collection glide, an aerial masterplan reveal, a kinetic sculpture,
+  // or a deliberate architectural arrival depending on the page.
+  const start = kind === 'developments'
+    ? { x: 0, y: 29, z: 17, tx: 0, ty: 0, tz: -8 }
+    : kind === 'about'
+      ? { x: 13, y: 6.5, z: 13, tx: 0, ty: 3, tz: -12 }
+      : kind === 'private-viewing'
+        ? { x: 0, y: 3.4, z: 16, tx: 0, ty: 2.1, tz: -12 }
+        : { x: -15, y: 5.8, z: 13, tx: -7, ty: 1.4, tz: -8 }
+
+  camera.position.set(start.x, start.y, start.z)
+  const look = new THREE.Vector3(start.tx, start.ty, start.tz)
   render()
 
   if (!reduced) {
@@ -253,16 +259,53 @@ export function mountJourney(kind: JourneyKind, residenceSlug = '') {
       scrollTrigger: {
         trigger: host,
         start: 'top top',
-        end: '+=230%',
+        end: kind === 'about' ? '+=190%' : kind === 'private-viewing' ? '+=210%' : '+=230%',
         pin: true,
-        scrub: 1,
+        scrub: kind === 'developments' ? 1.35 : 0.85,
         anticipatePin: 1,
         invalidateOnRefresh: true,
       },
     })
-    timeline.to(camera.position, { x: finish.x, y: finish.y, z: finish.z, ease: 'none', duration: 1 }, 0)
-    timeline.to(look, { x: finish.tx, y: finish.ty, z: finish.tz, ease: 'none', duration: 1 }, 0)
-    if (kind === 'about') timeline.to(world.rotation, { y: Math.PI * 0.22, ease: 'none', duration: 1 }, 0)
+
+    if (kind === 'residences' || kind === 'residence') {
+      // Lateral dolly: glide across the collection with foreground/background parallax.
+      const destination = kind === 'residences'
+        ? { x: 14, y: 4.8, z: -27, tx: 8, ty: 1.2, tz: -21 }
+        : { x: 8, y: 4.8, z: -18, tx: 0, ty: 1.3, tz: -5 }
+      timeline.to(camera.position, { x: destination.x, y: destination.y, z: destination.z, ease: 'none' }, 0)
+      timeline.to(look, { x: destination.tx, y: destination.ty, z: destination.tz, ease: 'none' }, 0)
+      timeline.to(world.position, { x: kind === 'residences' ? -2.2 : -0.8, ease: 'none' }, 0)
+      timeline.to(world.rotation, { y: kind === 'residences' ? -0.08 : 0.05, ease: 'none' }, 0)
+    } else if (kind === 'developments') {
+      // Masterplan reveal: begin as a near-plan view, descend and orbit into perspective.
+      timeline.to(camera.position, { x: 21, y: 13, z: 25, ease: 'none' }, 0)
+      timeline.to(look, { x: 1.5, y: 0.4, z: -10, ease: 'none' }, 0)
+      timeline.to(world.rotation, { y: -0.32, ease: 'none' }, 0)
+      timeline.fromTo(world.scale, { x: 0.94, z: 0.94 }, { x: 1, z: 1, ease: 'none' }, 0)
+    } else if (kind === 'about') {
+      // Kinetic material study: the camera holds its ground while the sculpture turns
+      // and individual forms rise into place at different beats.
+      timeline.to(world.rotation, { y: Math.PI * 0.42, ease: 'none' }, 0)
+      world.children.forEach((object, index) => {
+        if (index === 0 || object.position.y < 0.25) return
+        const finalY = object.scale.y
+        timeline.fromTo(object.scale, { y: 0.015 }, { y: finalY, ease: 'power2.out', duration: 0.42 }, Math.min(0.58, index * 0.035))
+      })
+      timeline.to(camera.position, { x: -9, y: 5.2, z: 11, ease: 'none' }, 0)
+      timeline.to(look, { x: 0, y: 3.1, z: -14, ease: 'none' }, 0)
+    } else {
+      // Private viewing: an intimate approach; doors open first, then the camera
+      // advances into the reception space as the architectural lights come alive.
+      const doors = world.children.filter((object) => object.userData.motionRole === 'entry-door')
+      doors.forEach((door, index) => {
+        timeline.to(door.rotation, { y: index === 0 ? -Math.PI * 0.48 : Math.PI * 0.48, duration: 0.55, ease: 'power1.inOut' }, 0.28)
+      })
+      const lights: THREE.PointLight[] = []
+      world.traverse((object) => { if (object instanceof THREE.PointLight) lights.push(object) })
+      lights.forEach((light, index) => timeline.fromTo(light, { intensity: 0 }, { intensity: 1.6, ease: 'power1.out', duration: 0.2 }, 0.62 + index * 0.04))
+      timeline.to(camera.position, { x: 0, y: 2.8, z: -28, duration: 0.7, ease: 'power1.inOut' }, 0.9)
+      timeline.to(look, { x: 0, y: 2, z: -36, duration: 0.7, ease: 'power1.inOut' }, 0.9)
+    }
     ScrollTrigger.refresh()
   }
 
