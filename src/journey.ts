@@ -298,13 +298,13 @@ export function mountJourney(kind: JourneyKind, residenceSlug = '') {
       // advances into the reception space as the architectural lights come alive.
       const doors = world.children.filter((object) => object.userData.motionRole === 'entry-door')
       doors.forEach((door, index) => {
-        timeline.to(door.rotation, { y: index === 0 ? -Math.PI * 0.48 : Math.PI * 0.48, ease: 'power1.inOut' }, 0.28)
+        timeline.to(door.rotation, { y: index === 0 ? -Math.PI * 0.48 : Math.PI * 0.48, duration: 0.55, ease: 'power1.inOut' }, 0.28)
       })
       const lights: THREE.PointLight[] = []
       world.traverse((object) => { if (object instanceof THREE.PointLight) lights.push(object) })
-      lights.forEach((light, index) => timeline.fromTo(light, { intensity: 0 }, { intensity: 1.6, ease: 'power1.out', duration: 0.18 }, 0.42 + index * 0.035))
-      timeline.to(camera.position, { x: 0, y: 2.8, z: -19, ease: 'power1.inOut' }, 0.18)
-      timeline.to(look, { x: 0, y: 2, z: -30, ease: 'power1.inOut' }, 0.18)
+      lights.forEach((light, index) => timeline.fromTo(light, { intensity: 0 }, { intensity: 1.6, ease: 'power1.out', duration: 0.2 }, 0.62 + index * 0.04))
+      timeline.to(camera.position, { x: 0, y: 2.8, z: -28, duration: 0.7, ease: 'power1.inOut' }, 0.9)
+      timeline.to(look, { x: 0, y: 2, z: -36, duration: 0.7, ease: 'power1.inOut' }, 0.9)
     }
     ScrollTrigger.refresh()
   }
