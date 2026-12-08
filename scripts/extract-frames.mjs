@@ -70,5 +70,5 @@ index.sequences.push({
   pattern: `frame-{n}.${extension}`,
   digits: 4,
 })
-writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\\n')
+writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n')
 console.log(`Extracted ${frames} ${format.toUpperCase()} frames to ${output}`)
